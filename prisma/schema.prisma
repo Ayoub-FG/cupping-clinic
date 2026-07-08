@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Clinic {
+  id        String    @id @default(uuid()) @db.Uuid
+  name      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  doctors   Doctor[]
+  patients  Patient[]
+  services  Service[]
+  sessions  Session[]
+}
+
+model Doctor {
+  id        String    @id @default(uuid()) @db.Uuid
+  firstName String
+  lastName  String
+  email     String    @unique
+  phone     String
+  clinicId  String    @db.Uuid
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  clinic    Clinic    @relation(fields: [clinicId], references: [id])
+  sessions  Session[]
+}
+
+model Patient {
+  id        String    @id @default(uuid()) @db.Uuid
+  firstName String
+  lastName  String
+  phone     String
+  clinicId  String    @db.Uuid
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  clinic    Clinic    @relation(fields: [clinicId], references: [id])
+  sessions  Session[]
+}
+
+model Service {
+  id              String           @id @default(uuid()) @db.Uuid
+  clinicId        String           @db.Uuid
+  name            String
+  price           Decimal          @db.Decimal(10, 2)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  clinic          Clinic           @relation(fields: [clinicId], references: [id])
+  sessionServices SessionService[]
+}
+
+model Session {
+  id          String           @id @default(uuid()) @db.Uuid
+  clinicId    String           @db.Uuid
+  doctorId    String?          @db.Uuid
+  patientId   String           @db.Uuid
+  notes       String?
+  status      SessionStatus    @default(SCHEDULED)
+  scheduledAt DateTime?
+  createdAt   DateTime         @default(now())
+  endedAt     DateTime?
+  updatedAt   DateTime         @updatedAt
+  payment     Payment?
+  clinic      Clinic           @relation(fields: [clinicId], references: [id])
+  doctor      Doctor?          @relation(fields: [doctorId], references: [id])
+  patient     Patient          @relation(fields: [patientId], references: [id])
+  services    SessionService[]
+}
+
+model SessionService {
+  sessionId    String   @db.Uuid
+  serviceId    String   @db.Uuid
+  quantity     Int      @default(1)
+  appliedPrice Decimal  @db.Decimal(10, 2)
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  service      Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  session      Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@id([sessionId, serviceId])
+}
+
+model Payment {
+  id        String        @id @default(uuid()) @db.Uuid
+  amount    Decimal       @db.Decimal(10, 2)
+  status    PaymentStatus @default(PAID)
+  sessionId String        @unique @db.Uuid
+  createdAt DateTime      @default(now())
+  session   Session       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+enum PaymentStatus {
+  PAID
+  PENDING
+}
+
+enum SessionStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+}

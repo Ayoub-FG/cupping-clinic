@@ -7,6 +7,9 @@ import {
     LucideIcon,
 } from "lucide-react";
 import { Card, CardContent } from "./ui/card";
+import { Button } from "./ui/button";
+import { prisma } from "@/lib/prisma";
+import { createClinic } from "@/actions/clinic.actions";
 
 interface ActionCardProps {
     title: string;
@@ -46,7 +49,12 @@ function ActionCard({ title, icon: Icon, bgVar, textVar }: ActionCardProps) {
     return (
         <Card className="bg-primary/90 hover:bg-primary transition-all duration-300">
             <CardContent className="flex flex-col items-center justify-center gap-2">
-                <Icon className="text-background w-16 h-16" fill="white" stroke="black" strokeWidth={1} />
+                <Icon
+                    className="text-background w-16 h-16"
+                    fill="white"
+                    stroke="black"
+                    strokeWidth={1}
+                />
 
                 <span className="text-background text-lg">{title}</span>
             </CardContent>
@@ -65,6 +73,10 @@ export default function QuickActionsGrid() {
                     <ActionCard key={action.title} {...action} />
                 ))}
             </div>
+
+            <form action={createClinic}>
+                <button type="submit">Create Clinic</button>
+            </form>
         </div>
     );
 }
