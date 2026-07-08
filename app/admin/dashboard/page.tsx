@@ -1,6 +1,6 @@
+import StatsCard from "@/components/dashboard/stats-card";
 import DateCard from "@/components/date-card";
 import QuickActionsGrid from "@/components/quick-actions-grid";
-import StatisticCard from "@/components/statistic-card";
 import { Banknote, CalendarDays, CalendarRange, Users } from "lucide-react";
 
 export default function DashboardPage() {
@@ -23,22 +23,25 @@ export default function DashboardPage() {
 
             {/* Stat Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <StatisticCard title="إجمالي المرضى" icon={Users} value={225} />
-                <StatisticCard
+                <StatsCard
+                    title="إجمالي المرضى"
+                    icon={Users}
+                    value={225}
+                    trend={0}
+                />
+                <StatsCard
                     title="إيرادات الشهر"
                     icon={Banknote}
                     value={21000}
+                    trend={0.36}
                 />
-                <StatisticCard
+                <StatsCard
                     title="حصص اليوم"
                     icon={CalendarDays}
                     value={3}
+                    trend={-0.25}
                 />
-                <StatisticCard
-                    title="حصص الشهر"
-                    icon={CalendarRange}
-                    value={118}
-                />
+                <StatsCard title="حصص الشهر" icon={CalendarRange} value={118} />
             </div>
 
             {/* Quick Actions */}

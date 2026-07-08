@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import {
     LayoutDashboard,
     Users,
@@ -14,7 +13,7 @@ import {
     User,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
     Sidebar,
     SidebarContent,
@@ -30,11 +29,15 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import {
     DropdownMenu,
     DropdownMenuContent,
+    DropdownMenuGroup,
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+import { Button } from "./ui/button";
+import { authClient } from "@/lib/auth/auth-client";
+import { CurrentUser } from "@/lib/types/user";
 
 const menuItems = [
     { title: "لوحة التحكم", url: "/admin/dashboard", icon: LayoutDashboard },
@@ -46,22 +49,27 @@ const menuItems = [
 ];
 
 interface AppSidebarProps {
-    userName?: string;
-    userRole?: string;
-    userImage?: string;
+    user: CurrentUser;
 }
 
-export default function AppSidebar({
-    userName = "د. أحمد بلعيد",
-    userRole = "مدير العيادة",
-    userImage,
-}: AppSidebarProps) {
+export default function AppSidebar({ user }: AppSidebarProps) {
     const pathname = usePathname();
+    const userName = user.name;
+    const userRole = user.role;
+    const userImage = user.image;
+
     const initials = userName
         .split(" ")
         .map((n) => n[0])
         .join("")
         .slice(0, 2);
+
+    const router = useRouter();
+
+    const handleLogout = async () => {
+        await authClient.signOut();
+        router.replace("/auth/sign-in");
+    };
 
     return (
         <Sidebar
@@ -134,7 +142,7 @@ export default function AppSidebar({
                             >
                                 <Avatar className="h-8 w-8 rounded-lg border border-sidebar-border">
                                     <AvatarImage
-                                        src={userImage}
+                                        src={userImage ?? ""}
                                         alt={userName}
                                     />
                                     <AvatarFallback className="rounded-lg bg-primary text-primary-foreground text-xs font-semibold">
@@ -156,29 +164,36 @@ export default function AppSidebar({
                                 align="end"
                                 className="w-56"
                             >
-                                <DropdownMenuLabel>
-                                    <div className="flex flex-col">
-                                        <span className="font-semibold">
-                                            {userName}
-                                        </span>
-                                        <span className="text-xs font-normal text-muted-foreground">
-                                            {userRole}
-                                        </span>
-                                    </div>
-                                </DropdownMenuLabel>
+                                <DropdownMenuGroup>
+                                    <DropdownMenuLabel>
+                                        <div className="flex flex-col">
+                                            <span className="font-semibold">
+                                                {userName}
+                                            </span>
+                                            <span className="text-xs font-normal text-muted-foreground">
+                                                {userRole}
+                                            </span>
+                                        </div>
+                                    </DropdownMenuLabel>
+                                    <DropdownMenuSeparator />
+                                    <DropdownMenuItem className="cursor-pointer">
+                                        <User className="ml-2 h-4 w-4" />
+                                        الملف الشخصي
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem className="cursor-pointer">
+                                        <Settings2 className="ml-2 h-4 w-4" />
+                                        الإعدادات
+                                    </DropdownMenuItem>
+                                </DropdownMenuGroup>
                                 <DropdownMenuSeparator />
-                                <DropdownMenuItem className="cursor-pointer">
-                                    <User className="ml-2 h-4 w-4" />
-                                    الملف الشخصي
-                                </DropdownMenuItem>
-                                <DropdownMenuItem className="cursor-pointer">
-                                    <Settings2 className="ml-2 h-4 w-4" />
-                                    الإعدادات
-                                </DropdownMenuItem>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem className="cursor-pointer text-destructive focus:text-destructive">
-                                    <LogOut className="ml-2 h-4 w-4" />
-                                    تسجيل الخروج
+                                <DropdownMenuItem>
+                                    <Button
+                                        onClick={handleLogout}
+                                        variant={"destructive"}
+                                    >
+                                        <LogOut className="ml-2 h-4 w-4" />
+                                        تسجيل الخروج
+                                    </Button>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
