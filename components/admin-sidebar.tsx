@@ -45,7 +45,7 @@ const menuItems = [
     { title: "الحصص", url: "/admin/sessions", icon: CalendarCheck2 },
     { title: "الخدمات", url: "/admin/services", icon: HandHeart },
     { title: "المدفوعات", url: "/admin/payments", icon: DollarSign },
-    { title: "الإعدادات", url: "/admin/settings", icon: Settings2 },
+    { title: "الإعدادات", url: "/admin/settings/account", icon: Settings2 },
 ];
 
 interface AppSidebarProps {
@@ -84,10 +84,10 @@ export default function AppSidebar({ user }: AppSidebarProps) {
                         <HeartPulse className="h-5 w-5 text-primary-foreground" />
                     </div>
                     <div className="flex flex-col leading-none group-data-[collapsible=icon]:hidden">
-                        <span className="font-heading font-bold text-sm text-sidebar-foreground">
-                            عيادة الحجامة
+                        <span className="font-heading font-bold text-2xl text-sidebar-foreground">
+                            مركز الشفاء{" "}
                         </span>
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-sm text-muted-foreground">
                             لوحة الإدارة
                         </span>
                     </div>
@@ -100,7 +100,10 @@ export default function AppSidebar({ user }: AppSidebarProps) {
                     <SidebarGroupContent>
                         <SidebarMenu className="gap-1.5 px-1">
                             {menuItems.map((item) => {
-                                const isActive = pathname === item.url;
+                                const isActive =
+                                    pathname === item.url ||
+                                    (pathname.startsWith("/admin/settings") &&
+                                        item.url.startsWith("/admin/settings"));
                                 return (
                                     <SidebarMenuItem key={item.title}>
                                         <SidebarMenuButton
@@ -140,7 +143,7 @@ export default function AppSidebar({ user }: AppSidebarProps) {
                                     />
                                 }
                             >
-                                <Avatar className="h-8 w-8 rounded-lg border border-sidebar-border">
+                                <Avatar className="h-12 w-12 rounded-full border border-sidebar-border">
                                     <AvatarImage
                                         src={userImage ?? ""}
                                         alt={userName}
@@ -151,10 +154,10 @@ export default function AppSidebar({ user }: AppSidebarProps) {
                                 </Avatar>
                                 <div className="flex flex-1 flex-col text-right leading-none group-data-[collapsible=icon]:hidden">
                                     <span className="text-sm font-semibold">
-                                        {userName}
+                                        د. {userName}
                                     </span>
                                     <span className="text-xs text-muted-foreground">
-                                        {userRole}
+                                        {userRole ?? "مدير المركز"}
                                     </span>
                                 </div>
                                 <ChevronsUpDown className="h-4 w-4 text-muted-foreground group-data-[collapsible=icon]:hidden" />

@@ -1,7 +1,6 @@
 import React from "react";
 import { Card, CardContent } from "../ui/card";
-import { LucideIcon, Minus, TrendingDown, TrendingUp } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { LucideIcon } from "lucide-react";
 
 interface StatisticCardProps {
     title: string;
@@ -9,6 +8,7 @@ interface StatisticCardProps {
     icon: LucideIcon;
     chart?: unknown;
     trend?: number;
+    suffix?: string;
     iconBgVar?: string;
     iconColorVar?: string;
 }
@@ -18,6 +18,7 @@ export default function StatsCard({
     value,
     icon: Icon,
     trend,
+    suffix,
     iconBgVar = "var(--secondary)",
     iconColorVar = "var(--primary)",
 }: StatisticCardProps) {
@@ -29,7 +30,7 @@ export default function StatsCard({
                         {title}
                     </span>
                     <span className="text-2xl font-bold text-foreground">
-                        {value}
+                        {value} {suffix}
                     </span>
                 </div>
                 <div className="flex flex-col gap-4">
@@ -44,27 +45,41 @@ export default function StatsCard({
                     </div>
 
                     {/* Trend */}
-                    {trend !== null && trend !== undefined && (
-                        <span
-                            className={cn(
-                                "font-bold flex justify-between items-center gap-1",
-                                trend >= 0 && "text-primary",
-                                trend < 0 && "text-red-400",
-                                trend === 0 && "text-gray-500",
-                            )}
-                        >
-                            {trend > 0 ? (
-                                <TrendingUp className="h-4 w-4" />
-                            ) : trend === 0 ? (
-                                <Minus className="h-4 w-4" />
-                            ) : (
-                                <TrendingDown className="h-4 w-4" />
-                            )}
-                            {trend * 100} %
-                        </span>
-                    )}
+                    <TrendBadge change={trend || 0} />
                 </div>
             </CardContent>
         </Card>
+    );
+}
+
+export function TrendBadge({ change }: { change: number }) {
+    const isUp = change >= 0;
+    return (
+        <span
+            className={[
+                "inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-semibold",
+                isUp
+                    ? "bg-emerald-50 text-emerald-600"
+                    : "bg-rose-50 text-rose-600",
+            ].join(" ")}
+        >
+            <svg
+                width="10"
+                height="10"
+                viewBox="0 0 10 10"
+                fill="none"
+                className={isUp ? "" : "rotate-180"}
+                aria-hidden
+            >
+                <path
+                    d="M5 1v8M5 1l3.5 3.5M5 1 1.5 4.5"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+            </svg>
+            {Math.abs(change) * 100}%
+        </span>
     );
 }

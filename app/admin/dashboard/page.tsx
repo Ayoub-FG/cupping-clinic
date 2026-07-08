@@ -1,52 +1,51 @@
-import StatsCard from "@/components/dashboard/stats-card";
-import DateCard from "@/components/date-card";
-import QuickActionsGrid from "@/components/quick-actions-grid";
-import { Banknote, CalendarDays, CalendarRange, Users } from "lucide-react";
+import Header from "@/components/dashboard/header";
+import { StatsSection } from "@/components/dashboard/stats-section";
+import WelcomeCard from "@/components/dashboard/welcome-card";
+import { QuickActionsGrid } from "@/components/dashboard/quick-actions-grid";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { getCurrentUser } from "@/lib/auth/user";
+import { getArabicDates } from "@/lib/date";
+import { Section } from "@/components/dashboard/section";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+    const { gregorian, hijri } = getArabicDates();
+    const user = await getCurrentUser();
+
     return (
-        <div className="flex flex-col space-y-4 w-full p-4">
+        <div className="flex flex-col space-y-8 w-full p-4">
+            {/* Header */}
+            <Header
+                hijriDate={"اليوم " + hijri}
+                gregorianDate={"الموافق لـ " + gregorian}
+                // onSearch={(value) => console.log("search:", value)}
+                sidebarTrigger={<SidebarTrigger />}
+            />
+
             {/* Welcome + Date*/}
-            <div className="flex-1 flex flex-col sm:flex-row sm:justify-between items-center p-2">
-                <div>
-                    <div>
-                        أهلا <span className="font-bold">حمزة</span>،
-                    </div>
-                    <div>
-                        مرحبا بك في{" "}
-                        <span className="font-bold">مركز الشفاء</span>
-                    </div>
-                </div>
+            <WelcomeCard
+                name={user?.name}
+                hijriDate={"اليوم " + hijri}
+                gregorianDate={"الموافق لـ " + gregorian}
+            />
 
-                <DateCard />
-            </div>
-
-            {/* Stat Cards */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <StatsCard
-                    title="إجمالي المرضى"
-                    icon={Users}
-                    value={225}
-                    trend={0}
-                />
-                <StatsCard
-                    title="إيرادات الشهر"
-                    icon={Banknote}
-                    value={21000}
-                    trend={0.36}
-                />
-                <StatsCard
-                    title="حصص اليوم"
-                    icon={CalendarDays}
-                    value={3}
-                    trend={-0.25}
-                />
-                <StatsCard title="حصص الشهر" icon={CalendarRange} value={118} />
-            </div>
+            {/* Stats Cards Section */}
+            <Section title="آخر الإحصائيات">
+                <StatsSection />
+            </Section>
 
             {/* Quick Actions */}
-            <div className="">
+            <Section title="إجراءات سريعة">
                 <QuickActionsGrid />
+            </Section>
+
+            <div className="">
+                {/* <QuickActionCard
+                    title="إضافة مريض"
+                    description="إضافة مريض جديد"
+                    icon={Plus}
+                /> */}
+
+                {/* <QuickActionsGrid /> */}
             </div>
         </div>
     );

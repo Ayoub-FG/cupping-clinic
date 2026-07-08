@@ -1,6 +1,5 @@
 import AdminSidebar from "@/components/admin-sidebar";
-// import AdminTopBar from "@/components/admin/admin-topbar";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 import { requireSession } from "@/lib/auth/session";
 import { getCurrentUser } from "@/lib/auth/user";
 import { ReactNode } from "react";
@@ -10,11 +9,8 @@ export default async function AdminLayout({
 }: {
     children: ReactNode;
 }) {
-    console.log("1--------------");
     await requireSession();
-    console.log("2--------------");
     const user = await getCurrentUser();
-    console.log("3--------------");
 
     return (
         <SidebarProvider>
@@ -25,7 +21,8 @@ export default async function AdminLayout({
                 {/* Main content */}
                 <div className="flex-1 flex flex-col">
                     {/* Top bar */}
-                    <SidebarTrigger />
+                    {/* <SidebarTrigger /> */}
+
                     {/* <AdminTopBar /> */}
 
                     {/* Page content */}
