@@ -33,15 +33,31 @@ model Doctor {
 }
 
 model Patient {
-  id                String             @id @default(uuid()) @db.Uuid
-  firstName         String
-  lastName          String
-  phone             String
+  id String @id @default(uuid()) @db.Uuid
+
+  // Identity
+  firstName   String
+  lastName    String
+  gender      Gender    @default(MALE)
+  dateOfBirth DateTime?
+
+  // Contact
+  phone   String
+  email   String?
+  address String?
+
+  // System
+  isArchived        Boolean            @default(false)
   clinicId          String             @db.Uuid
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt
   clinic            Clinic             @relation(fields: [clinicId], references: [id])
   treatmentSessions TreatmentSession[]
+
+  @@index([clinicId])
+  @@index([lastName])
+  @@index([firstName])
+  @@index([phone])
 }
 
 model Service {
@@ -179,4 +195,10 @@ model Verification {
   updatedAt  DateTime @db.Timestamptz(3)
 
   @@map("verification")
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  UNSET
 }
