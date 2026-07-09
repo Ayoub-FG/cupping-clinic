@@ -8,6 +8,7 @@ import { authClient } from "@/lib/auth/auth-client";
 import { getQueryClient } from "@/lib/query-client";
 import { AuthProvider } from "./auth/auth-provider";
 import { Toaster } from "./ui/sonner";
+import { TooltipProvider } from "./ui/tooltip";
 
 export function Providers({ children }: { children: ReactNode }) {
     const router = useRouter();
@@ -120,6 +121,7 @@ export function Providers({ children }: { children: ReactNode }) {
                 }
                 Link={Link}
             >
+                {/* <TooltipProvider>{children}</TooltipProvider> */}
                 {children}
 
                 <Toaster />

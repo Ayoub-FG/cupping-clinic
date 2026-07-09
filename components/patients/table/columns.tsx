@@ -1,0 +1,113 @@
+"use client";
+
+import { ColumnDef } from "@tanstack/react-table";
+import type { Patient } from "@prisma/client";
+import { Button } from "@/components/ui/button";
+import { Eye, Pencil, Trash2 } from "lucide-react";
+
+export type PatientRow = Patient & {
+    sessionsCount: number;
+};
+
+interface GetColumnsProps {
+    onView?: (id: string) => void;
+    onEdit?: (id: string) => void;
+    onDelete?: (id: string) => void;
+}
+
+// Small helper to keep both header and cell centered without repeating classNames everywhere
+const centered = (content: React.ReactNode) => (
+    <div className="flex items-center justify-center text-center w-full">
+        {content}
+    </div>
+);
+
+export function getColumns({
+    onView,
+    onEdit,
+    onDelete,
+}: GetColumnsProps = {}): ColumnDef<PatientRow>[] {
+    return [
+        {
+            accessorKey: "firstName",
+            header: () => centered("الاسم"),
+            cell: ({ getValue }) => centered(getValue<string>()),
+        },
+        {
+            accessorKey: "lastName",
+            header: () => centered("اللقب"),
+            cell: ({ getValue }) => centered(getValue<string>()),
+        },
+        {
+            accessorKey: "phone",
+            header: () => centered("رقم الهاتف"),
+            cell: ({ getValue }) =>
+                centered(
+                    <span dir="ltr" className="tabular-nums">
+                        {getValue<string>()}
+                    </span>,
+                ),
+        },
+        {
+            accessorKey: "createdAt",
+            header: () => centered("تاريخ الإضافة"),
+            cell: ({ getValue }) => {
+                const date = getValue<Date>();
+                const formatted = new Intl.DateTimeFormat("ar-DZ", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                }).format(date);
+
+                return centered(formatted);
+            },
+        },
+        {
+            accessorKey: "sessionsCount",
+            header: () => centered("عدد الحصص"),
+            cell: ({ getValue }) => centered(getValue<number>()),
+        },
+        {
+            id: "actions",
+            header: () => centered("إجراءات"),
+            cell: ({ row }) => {
+                const patient = row.original;
+
+                return centered(
+                    <div className="flex items-center justify-center gap-1">
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                            onClick={() => onView?.(patient.id)}
+                            aria-label="عرض الملف"
+                        >
+                            <Eye className="h-4 w-4" />
+                        </Button>
+
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-primary hover:text-primary"
+                            onClick={() => onEdit?.(patient.id)}
+                            aria-label="تعديل"
+                        >
+                            <Pencil className="h-4 w-4" />
+                        </Button>
+
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-destructive hover:text-destructive"
+                            onClick={() => onDelete?.(patient.id)}
+                            aria-label="حذف"
+                        >
+                            <Trash2 className="h-4 w-4" />
+                        </Button>
+                    </div>,
+                );
+            },
+        },
+    ];
+}
+
+export const columns = getColumns();

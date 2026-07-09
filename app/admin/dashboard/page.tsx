@@ -1,11 +1,11 @@
 import Header from "@/components/dashboard/header";
-import { StatsSection } from "@/components/dashboard/stats-section";
+import { StatsSection } from "@/components/stats-section";
 import WelcomeCard from "@/components/dashboard/welcome-card";
 import { QuickActionsGrid } from "@/components/dashboard/quick-actions-grid";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { getCurrentUser } from "@/lib/auth/user";
 import { getArabicDates } from "@/lib/date";
-import { Section } from "@/components/dashboard/section";
+import { Section } from "@/components/section";
 
 export default async function DashboardPage() {
     const { gregorian, hijri } = getArabicDates();

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -37,7 +38,9 @@ export default function RootLayout({
             suppressContentEditableWarning
         >
             <body className="min-h-screen flex flex-col">
-                <Providers>{children}</Providers>
+                <TooltipProvider>
+                    <Providers>{children}</Providers>
+                </TooltipProvider>
             </body>
         </html>
     );

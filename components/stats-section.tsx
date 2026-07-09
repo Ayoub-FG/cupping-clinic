@@ -1,5 +1,5 @@
 import { Banknote, CalendarDays, CalendarRange, Users } from "lucide-react";
-import StatsCard from "./stats-card";
+import StatsCard from "./dashboard/stats-card";
 
 export const StatsSection = () => {
     return (
