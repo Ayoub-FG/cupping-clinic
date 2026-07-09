@@ -1,10 +1,5 @@
 import { z } from "zod";
 
-enum Gender {
-    MALE,
-    FEMALE,
-}
-
 export const createPatientSchema = z.object({
     firstName: z
         .string()
@@ -27,7 +22,7 @@ export const createPatientSchema = z.object({
     email: z.email().optional(),
     address: z.string().trim().max(255).optional(),
     dateOfBirth: z.coerce.date().optional(),
-    gender: z.enum(Gender).optional(),
+    gender: z.enum(["MALE", "FEMALE"]).optional(),
 });
 
 export const updatePatientSchema = createPatientSchema.partial();
