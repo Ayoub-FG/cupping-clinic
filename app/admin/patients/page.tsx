@@ -20,6 +20,11 @@ async function getData(): Promise<PatientRow[]> {
             lastName: "فرقاق",
             phone: "0792692434",
             sessionsCount: 45,
+            address: "",
+            dateOfBirth: new Date(),
+            email: "",
+            gender: "MALE",
+            isArchived: false,
         },
         {
             id: "728ed53f",
@@ -30,6 +35,11 @@ async function getData(): Promise<PatientRow[]> {
             lastName: "محسن",
             phone: "0792682434",
             sessionsCount: 5,
+            address: "",
+            dateOfBirth: new Date(),
+            email: "",
+            gender: "MALE",
+            isArchived: false,
         },
         {
             id: "728ed54f",
@@ -40,6 +50,11 @@ async function getData(): Promise<PatientRow[]> {
             lastName: "ابو حميد",
             phone: "0792282434",
             sessionsCount: 2,
+            address: "",
+            dateOfBirth: new Date(),
+            email: "",
+            gender: "MALE",
+            isArchived: false,
         },
         // ...
     ];

@@ -10,5 +10,5 @@ export async function requireSession() {
 }
 
 export async function getSession() {
-    return await auth.api.getSession();
+    return await auth.api.getSession({ headers: await headers() });
 }
