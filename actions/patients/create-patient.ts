@@ -6,11 +6,12 @@ import { failure, success } from "@/lib/helpers/action-result";
 import { ActionResult } from "@/lib/types/action-result";
 import { createPatientSchema } from "@/lib/validations/patient";
 import { createPatient } from "@/services/patients/create-patient";
+import { Patient } from "@prisma/client";
 import z from "zod";
 
 export async function createPatientAction(
     input: unknown,
-): Promise<ActionResult> {
+): Promise<ActionResult<Patient>> {
     // Validation
     const validated = createPatientSchema.safeParse(input);
 
@@ -52,7 +53,7 @@ export async function createPatientAction(
             data,
         });
 
-        return success(newPatient);
+        return success<Patient>(newPatient);
     } catch (error) {
         console.error(error);
         return failure("Internal Server Error", { code: "INTERNAL" });

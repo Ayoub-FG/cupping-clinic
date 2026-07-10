@@ -5,13 +5,13 @@ export function success<T>(data: T): ActionResult<T> {
     return { data, success: true };
 }
 
-export function failure(
+export function failure<T = never>(
     error: string,
     options?: {
         code?: ErrorCode;
         fieldErrors?: ReturnType<typeof z.treeifyError>;
     },
-): ActionResult {
+): ActionResult<T> {
     return {
         success: false,
         error,

@@ -22,6 +22,8 @@ export async function createPatient({ clinicId, data }: CreatePatientParams) {
         },
     });
 
+    return patient;
+
     console.log("===========================");
     console.log("Created patient:", patient);
     console.log("===========================");
