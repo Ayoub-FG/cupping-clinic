@@ -2,6 +2,8 @@
 
 import { getSession } from "@/lib/auth/session";
 import { getCurrentUser } from "@/lib/auth/user";
+import { toPatientDto } from "@/lib/dtos/mappers/patient";
+import { PatientDto } from "@/lib/dtos/patient";
 import { failure, success } from "@/lib/helpers/action-result";
 import { deletePatient } from "@/services/patients/delete-patient";
 
@@ -31,7 +33,7 @@ export async function deletePatientAction(patientId: string) {
             userClinicId: user.clinicId,
         });
 
-        return success(archivedPatient);
+        return success<PatientDto>(toPatientDto(archivedPatient));
     } catch (error) {
         console.error(error);
         return failure("Internal Server Error", { code: "INTERNAL" });

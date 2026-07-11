@@ -1,23 +1,22 @@
+"use server";
+
 import { getSession } from "@/lib/auth/session";
 import { getCurrentUser } from "@/lib/auth/user";
+import { toServiceDto } from "@/lib/dtos/mappers/service";
+import { ServiceDto } from "@/lib/dtos/service";
 import { failure, success } from "@/lib/helpers/action-result";
 import { ActionResult } from "@/lib/types/action-result";
 import { createServiceSchema } from "@/lib/validations/service";
 import { createService } from "@/services/services/create-service";
-import { Service } from "@prisma/client";
 import { z } from "zod";
 
 export async function createServiceAction(
     input: unknown,
-): Promise<ActionResult<Service>> {
+): Promise<ActionResult<ServiceDto>> {
     // Validation
     const validated = createServiceSchema.safeParse(input);
 
     if (!validated.success) {
-        // return {
-        //     success: false,
-        //     error: z.treeifyError(validated.error),
-        // };
         return failure("Validation failed", {
             code: "VALIDATION",
             fieldErrors: z.treeifyError(validated.error),
@@ -51,7 +50,7 @@ export async function createServiceAction(
             data,
         });
 
-        return success<Service>(newService);
+        return success(toServiceDto(newService));
     } catch (error) {
         console.error(error);
         return failure("Internal Server Error", { code: "INTERNAL" });

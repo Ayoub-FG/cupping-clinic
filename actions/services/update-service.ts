@@ -2,17 +2,18 @@
 
 import { getSession } from "@/lib/auth/session";
 import { getCurrentUser } from "@/lib/auth/user";
+import { toServiceDto } from "@/lib/dtos/mappers/service";
+import { ServiceDto } from "@/lib/dtos/service";
 import { failure, success } from "@/lib/helpers/action-result";
 import { ActionResult } from "@/lib/types/action-result";
 import { updateServiceSchema } from "@/lib/validations/service";
 import { updateService } from "@/services/services/update-service";
-import { Service } from "@prisma/client";
 import z from "zod";
 
 export async function updateServiceAction(
     serviceId: string,
     input: unknown,
-): Promise<ActionResult<Service>> {
+): Promise<ActionResult<ServiceDto>> {
     try {
         // Validation
         const validated = updateServiceSchema.safeParse(input);
@@ -47,7 +48,7 @@ export async function updateServiceAction(
             clinicId: user.clinicId,
         });
 
-        return success(updatedService);
+        return success<ServiceDto>(toServiceDto(updatedService));
     } catch (error) {
         console.error(error);
         return failure("Internal Server Error", { code: "INTERNAL" });

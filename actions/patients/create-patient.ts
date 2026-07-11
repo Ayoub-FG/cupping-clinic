@@ -2,16 +2,17 @@
 
 import { getSession } from "@/lib/auth/session";
 import { getCurrentUser } from "@/lib/auth/user";
+import { toPatientDto } from "@/lib/dtos/mappers/patient";
+import { PatientDto } from "@/lib/dtos/patient";
 import { failure, success } from "@/lib/helpers/action-result";
 import { ActionResult } from "@/lib/types/action-result";
 import { createPatientSchema } from "@/lib/validations/patient";
 import { createPatient } from "@/services/patients/create-patient";
-import { Patient } from "@prisma/client";
 import z from "zod";
 
 export async function createPatientAction(
     input: unknown,
-): Promise<ActionResult<Patient>> {
+): Promise<ActionResult<PatientDto>> {
     // Validation
     const validated = createPatientSchema.safeParse(input);
 
@@ -53,7 +54,7 @@ export async function createPatientAction(
             data,
         });
 
-        return success<Patient>(newPatient);
+        return success<PatientDto>(toPatientDto(newPatient));
     } catch (error) {
         console.error(error);
         return failure("Internal Server Error", { code: "INTERNAL" });
