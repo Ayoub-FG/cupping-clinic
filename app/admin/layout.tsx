@@ -1,7 +1,8 @@
 import AdminSidebar from "@/components/admin-sidebar";
+import { DashboardProvider } from "@/components/providers/dashboard-provider";
 import { SidebarProvider } from "@/components/ui/sidebar";
-import { requireSession } from "@/lib/auth/session";
 import { getCurrentUser } from "@/lib/auth/user";
+import { getArabicDates } from "@/lib/date";
 import { ReactNode } from "react";
 
 export default async function AdminLayout({
@@ -9,24 +10,25 @@ export default async function AdminLayout({
 }: {
     children: ReactNode;
 }) {
-    await requireSession();
     const user = await getCurrentUser();
+    const { gregorian, hijri } = getArabicDates();
 
     return (
         <SidebarProvider>
             <div className="min-h-screen w-full flex bg-background">
-                {/* Sidebar */}
-                <AdminSidebar user={user!} />
+                <AdminSidebar user={user} />
 
-                {/* Main content */}
                 <div className="flex-1 flex flex-col">
-                    {/* Top bar */}
-                    {/* <SidebarTrigger /> */}
-
-                    {/* <AdminTopBar /> */}
-
-                    {/* Page content */}
-                    <main className="flex-1 overflow-auto p-6">{children}</main>
+                    <DashboardProvider
+                        clinicName={user.clinic?.name ?? "عيادة"}
+                        hijriDate={"اليوم " + hijri}
+                        gregorianDate={"الموافق لـ " + gregorian}
+                    >
+                        {/* Page content - each page renders its own <AdminTopbar /> */}
+                        <main className="flex-1 overflow-auto p-8">
+                            {children}
+                        </main>
+                    </DashboardProvider>
                 </div>
             </div>
         </SidebarProvider>
