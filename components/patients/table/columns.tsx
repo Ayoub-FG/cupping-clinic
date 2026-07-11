@@ -4,6 +4,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import type { Patient } from "@prisma/client";
 import { Button } from "@/components/ui/button";
 import { Eye, Pencil, Trash2 } from "lucide-react";
+import { UpdatePatientTrigger } from "../update-patient-trigger";
 
 export type PatientRow = Patient & {
     sessionsCount: number;
@@ -84,15 +85,19 @@ export function getColumns({
                             <Eye className="h-4 w-4" />
                         </Button>
 
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-8 w-8 text-primary hover:text-primary"
-                            onClick={() => onEdit?.(patient.id)}
-                            aria-label="تعديل"
-                        >
-                            <Pencil className="h-4 w-4" />
-                        </Button>
+                        <UpdatePatientTrigger patient={row.original}>
+                            {(onClick) => (
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="h-8 w-8 text-primary hover:text-primary"
+                                    onClick={onClick}
+                                    aria-label="تعديل"
+                                >
+                                    <Pencil className="h-4 w-4" />
+                                </Button>
+                            )}
+                        </UpdatePatientTrigger>
 
                         <Button
                             variant="ghost"

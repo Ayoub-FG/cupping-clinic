@@ -1,26 +1,36 @@
+// fixed-add-patient-button.tsx
 "use client";
 
 import { Button } from "@/components/ui/button";
 import { UserPlus2 } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { CreatePatientTrigger } from "./create-patient-trigger copy";
 
-export function FixedAddPatientButton({ onClick }: { onClick?: () => void }) {
+export function FixedAddPatientButton() {
     return (
-        <Tooltip>
-            <TooltipTrigger
-                render={(props) => (
-                    <Button
-                        {...props}
-                        onClick={onClick}
-                        size="icon"
-                        aria-label="إضافة مريض"
-                        className="flex justify-center items-center fixed bottom-10 left-10 z-50 p-6 rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 cursor-pointer transition-all duration-300 hover:scale-110"
-                    >
-                        <UserPlus2 className="size-6" />
-                    </Button>
-                )}
-            ></TooltipTrigger>
-            <TooltipContent side="right">إضافة مريض</TooltipContent>
-        </Tooltip>
+        <CreatePatientTrigger>
+            {(onClick) => (
+                <Tooltip>
+                    <TooltipTrigger
+                        render={(props) => (
+                            <Button
+                                {...props}
+                                onClick={onClick}
+                                size="icon"
+                                aria-label="إضافة مريض"
+                                className="fixed bottom-10 left-10 z-50 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-lg hover:scale-110 hover:bg-primary/90 transition-all duration-300"
+                            >
+                                <UserPlus2 className="size-6" />
+                            </Button>
+                        )}
+                    />
+                    <TooltipContent side="right">إضافة مريض</TooltipContent>
+                </Tooltip>
+            )}
+        </CreatePatientTrigger>
     );
 }

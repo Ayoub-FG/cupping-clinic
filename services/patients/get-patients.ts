@@ -26,6 +26,10 @@ export async function getPatients({
 }: GetPatientsParams) {
     const where: Prisma.PatientWhereInput = {};
 
+    console.log("====================");
+    console.log(gender);
+    console.log("====================");
+
     where.clinicId = userClinicId;
 
     const q = search?.trim();
@@ -40,9 +44,7 @@ export async function getPatients({
     }
 
     if (gender) {
-        where.gender = {
-            equals: gender,
-        };
+        where.gender = gender;
     }
     if (!includeArchived) {
         where.isArchived = false;
