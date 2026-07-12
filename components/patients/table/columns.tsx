@@ -12,8 +12,8 @@ export type PatientRow = Patient & {
 
 interface GetColumnsProps {
     onView?: (id: string) => void;
-    onEdit?: (id: string) => void;
-    onDelete?: (id: string) => void;
+    onEdit?: (patient: PatientRow) => void;
+    onDelete?: (patient: PatientRow) => void;
 }
 
 // Small helper to keep both header and cell centered without repeating classNames everywhere
@@ -103,7 +103,7 @@ export function getColumns({
                             variant="ghost"
                             size="icon"
                             className="h-8 w-8 text-destructive hover:text-destructive"
-                            onClick={() => onDelete?.(patient.id)}
+                            onClick={() => onDelete?.(patient)}
                             aria-label="حذف"
                         >
                             <Trash2 className="h-4 w-4" />

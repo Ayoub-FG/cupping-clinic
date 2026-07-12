@@ -23,12 +23,12 @@ interface Patient {
 
 interface PatientCardProps {
     patient: Patient;
-    onEdit?: (id: string) => void;
-    onDelete?: (id: string) => void;
+    onEdit?: (patient: Patient) => void;
+    onDelete?: (patient: Patient) => void;
 }
 
 export function PatientCard({ patient, onEdit, onDelete }: PatientCardProps) {
-    const { id, firstName, lastName, phone, sessionsCount } = patient;
+    const { firstName, lastName, phone, sessionsCount } = patient;
     const fullName = `${firstName} ${lastName}`;
     const initials = `${firstName?.[0] ?? ""}${lastName?.[0] ?? ""}`;
 
@@ -66,7 +66,7 @@ export function PatientCard({ patient, onEdit, onDelete }: PatientCardProps) {
 
             <CardFooter className="grid grid-cols-2 gap-2 p-4 pt-0">
                 <Button
-                    onClick={() => onEdit?.(id)}
+                    onClick={() => onEdit?.(patient)}
                     className="w-full gap-1.5 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90"
                 >
                     <Pencil className="h-4 w-4" />
@@ -74,7 +74,7 @@ export function PatientCard({ patient, onEdit, onDelete }: PatientCardProps) {
                 </Button>
 
                 <Button
-                    onClick={() => onDelete?.(id)}
+                    onClick={() => onDelete?.(patient)}
                     variant="destructive"
                     className="w-full gap-1.5 rounded-xl"
                 >

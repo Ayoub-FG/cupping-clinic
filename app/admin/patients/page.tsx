@@ -1,9 +1,5 @@
-import { columns } from "@/components/patients/table/columns";
-import { PatientsTable } from "@/components/patients/table/patients-table";
-
 import { PatientRow } from "@/components/patients/table/columns";
 import { PatientsHeader } from "@/components/patients/header/patients-header";
-import { PatientCard } from "@/components/patients/card/patient-card";
 import { FixedAddPatientButton } from "@/components/patients/fixed-add-patient-button";
 import { Section } from "@/components/section";
 import { StatsSection } from "@/components/stats-section";
@@ -12,6 +8,7 @@ import { getPatients } from "@/services/patients/get-patients";
 import { getCurrentUser } from "@/lib/auth/user";
 import { PatientsTableToolbar } from "@/components/patients/table/patients-table-toolbar";
 import { Gender, Prisma } from "@prisma/client";
+import { PatientsList } from "@/components/patients/patients-list";
 
 type PatientsPageProps = {
     searchParams: Promise<{
@@ -90,20 +87,7 @@ export default async function PatientsPage({
             <Section title="لائحة المرضى">
                 <div className="space-y-4">
                     <PatientsTableToolbar />
-
-                    <div className="block sm:hidden">
-                        {data.length &&
-                            data.map((patient) => (
-                                <PatientCard
-                                    key={patient.id}
-                                    patient={patient}
-                                />
-                            ))}
-                    </div>
-
-                    <div className="hidden sm:block">
-                        <PatientsTable columns={columns} data={data} />
-                    </div>
+                    <PatientsList data={data} />
                 </div>
             </Section>
 
