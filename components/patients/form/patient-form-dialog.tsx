@@ -73,7 +73,7 @@ export function PatientFormDialog({
 }: PatientFormDialogProps) {
     const isUpdate = mode === "update";
 
-    const form = useForm<PatientFormValues>({
+    const form = useForm({
         resolver: zodResolver(
             isUpdate ? updatePatientSchema : createPatientSchema,
         ),

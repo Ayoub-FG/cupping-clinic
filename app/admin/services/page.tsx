@@ -1,13 +1,13 @@
 import { PatientsHeader } from "@/components/patients/header/patients-header";
-import { FixedAddPatientButton } from "@/components/patients/fixed-add-patient-button";
 import { Section } from "@/components/section";
 import { StatsSection } from "@/components/stats-section";
 import { AdminTopbar } from "@/components/admin-topbar";
 import { getCurrentUser } from "@/lib/auth/user";
-import { columns, ServiceRow } from "@/components/services/table/columns";
+import { ServiceRow } from "@/components/services/table/columns";
 import { getServices } from "@/services/services/get-services";
-import { ServicesTable } from "@/components/services/table/services-table";
 import { toServiceDto } from "@/lib/dtos/mappers/service";
+import { CreateServiceFloatingButton } from "@/components/services/create-service-floating-button";
+import { ServicesView } from "@/components/services/services-view";
 
 async function getData(clinicId: string): Promise<ServiceRow[]> {
     const services = await getServices({ userClinicId: clinicId });
@@ -31,12 +31,13 @@ export default async function ServicesPage() {
                 <StatsSection />
             </Section>
 
-            {/* Patients List */}
+            {/* Services List */}
             <Section title="لائحة الخدمات">
-                <ServicesTable columns={columns} data={data} />
+                {/* <ServicesTable columns={columns} data={data} /> */}
+                <ServicesView data={data} />
             </Section>
 
-            <FixedAddPatientButton />
+            <CreateServiceFloatingButton />
         </div>
     );
 }

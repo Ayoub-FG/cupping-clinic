@@ -9,7 +9,7 @@ import { Pencil, Trash2 } from "lucide-react";
 export type ServiceRow = ServiceDto;
 
 interface GetColumnsProps {
-    onEdit?: (id: string) => void;
+    onEdit?: (service: ServiceRow) => void;
     onDelete?: (id: string) => void;
 }
 
@@ -73,8 +73,8 @@ export function getColumns({
                         <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 text-primary hover:text-primary"
-                            onClick={() => onEdit?.(service.id)}
+                            className="h-8 w-8 text-primary hover:text-primary cursor-pointer"
+                            onClick={() => onEdit?.(service)}
                             aria-label="تعديل"
                         >
                             <Pencil className="h-4 w-4" />
@@ -96,4 +96,4 @@ export function getColumns({
     ];
 }
 
-export const columns = getColumns();
+export const columns = getColumns({});

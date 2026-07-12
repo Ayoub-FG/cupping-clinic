@@ -12,6 +12,14 @@ export async function updateService({
     serviceId,
     data,
 }: UpdateServiceParams) {
+    if (!serviceId) {
+        throw new Error("Missing serviceId");
+    }
+
+    if (!clinicId) {
+        throw new Error("Missing clinicId");
+    }
+
     const [service] = await prisma.service.updateManyAndReturn({
         where: {
             id: serviceId,
