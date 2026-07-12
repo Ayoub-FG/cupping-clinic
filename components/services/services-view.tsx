@@ -5,6 +5,7 @@ import { ServicesTable } from "./table/services-table";
 import { getColumns, ServiceRow } from "./table/columns";
 import { CreateServiceFloatingButton } from "./create-service-floating-button";
 import { EditServiceFormDialog } from "./table/form/edit-service-form-dialog";
+import { DeleteServiceDialog } from "./delete-service-dialog";
 
 interface ServicesViewProps {
     data: ServiceRow[];
@@ -14,14 +15,18 @@ export function ServicesView({ data }: ServicesViewProps) {
     const [editingService, setEditingService] = useState<ServiceRow | null>(
         null,
     );
+    const [deletingService, setDeletingService] = useState<ServiceRow | null>(
+        null,
+    );
 
     const columns = getColumns({
         onEdit: (service) => {
             setEditingService(service);
         },
 
-        onDelete: (id) => {
-            console.log("delete", id);
+        onDelete: (service) => {
+            console.log("delete", service);
+            setDeletingService(service);
         },
     });
 
@@ -40,6 +45,15 @@ export function ServicesView({ data }: ServicesViewProps) {
                     }}
                 />
             )}
+
+            <DeleteServiceDialog
+                open={!!deletingService}
+                onOpenChange={(open) => {
+                    if (!open) setDeletingService(null);
+                }}
+                serviceId={deletingService?.id ?? null}
+                serviceName={deletingService?.name}
+            />
 
             <CreateServiceFloatingButton />
         </>

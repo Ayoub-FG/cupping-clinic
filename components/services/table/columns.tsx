@@ -10,7 +10,7 @@ export type ServiceRow = ServiceDto;
 
 interface GetColumnsProps {
     onEdit?: (service: ServiceRow) => void;
-    onDelete?: (id: string) => void;
+    onDelete?: (service: ServiceRow) => void;
 }
 
 const centered = (content: React.ReactNode) => (
@@ -84,7 +84,7 @@ export function getColumns({
                             variant="ghost"
                             size="icon"
                             className="h-8 w-8 text-destructive hover:text-destructive"
-                            onClick={() => onDelete?.(service.id)}
+                            onClick={() => onDelete?.(service)}
                             aria-label="حذف"
                         >
                             <Trash2 className="h-4 w-4" />
