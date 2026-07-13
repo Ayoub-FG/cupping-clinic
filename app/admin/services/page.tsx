@@ -1,6 +1,5 @@
 import { PatientsHeader } from "@/components/patients/header/patients-header";
 import { Section } from "@/components/section";
-import { StatsSection } from "@/components/stats-section";
 import { AdminTopbar } from "@/components/admin-topbar";
 import { getCurrentUser } from "@/lib/auth/user";
 import { ServiceRow } from "@/components/services/table/columns";
@@ -27,9 +26,7 @@ export default async function ServicesPage() {
             <PatientsHeader />
 
             {/* Stats */}
-            <Section title="">
-                <StatsSection />
-            </Section>
+            {/* <Section title=""><StatsSection /></Section> */}
 
             {/* Services List */}
             <Section title="لائحة الخدمات">

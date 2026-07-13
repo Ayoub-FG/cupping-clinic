@@ -5,10 +5,17 @@ import { Section } from "@/components/section";
 import { StatsSection } from "@/components/stats-section";
 import { getCurrentUser } from "@/lib/auth/user";
 import { getArabicDates } from "@/lib/date";
+import { getDashboardStats } from "@/services/dashboard/get-dashboard-stats";
 
 export default async function DashboardPage() {
     const { gregorian, hijri } = getArabicDates();
     const user = await getCurrentUser();
+
+    const clinicId = user.clinicId;
+
+    if (!clinicId) return;
+
+    const stats = await getDashboardStats({ clinicId });
 
     return (
         <div className="flex flex-col container space-y-8 w-full">
@@ -21,7 +28,7 @@ export default async function DashboardPage() {
             />
 
             <Section title="آخر الإحصائيات">
-                <StatsSection />
+                <StatsSection stats={stats} />
             </Section>
 
             <Section title="إجراءات سريعة">

@@ -9,6 +9,7 @@ import { getCurrentUser } from "@/lib/auth/user";
 import { PatientsTableToolbar } from "@/components/patients/table/patients-table-toolbar";
 import { Gender, Prisma } from "@prisma/client";
 import { PatientsList } from "@/components/patients/patients-list";
+import { getDashboardStats } from "@/services/dashboard/get-dashboard-stats";
 
 type PatientsPageProps = {
     searchParams: Promise<{
@@ -57,18 +58,15 @@ export default async function PatientsPage({
     const user = await getCurrentUser();
 
     const obj = { ...params };
-    // Gender
-    if (params.gender) {
-        console.log("2 +++++++++++");
-        let tmp = params.gender!.toUpperCase();
-        if (!["MALE", "FEMALE"].includes(tmp)) tmp = "UNSET";
-        obj.gender = tmp as Gender;
-    }
-
     const data = await getData({
         clinicId: user.clinicId!,
         ...obj,
     });
+
+    const clinicId = user.clinicId;
+
+    if (!clinicId) return;
+    const stats = await getDashboardStats({ clinicId });
 
     return (
         <div className="relative container mx-auto space-y-8">
@@ -80,7 +78,7 @@ export default async function PatientsPage({
 
             {/* Stats */}
             <Section title="">
-                <StatsSection />
+                <StatsSection stats={stats} />
             </Section>
 
             {/* Patients List */}
