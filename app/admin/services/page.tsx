@@ -7,6 +7,7 @@ import { getServices } from "@/services/services/get-services";
 import { toServiceDto } from "@/lib/dtos/mappers/service";
 import { CreateServiceFloatingButton } from "@/components/services/create-service-floating-button";
 import { ServicesView } from "@/components/services/services-view";
+import { ServicesHeader } from "@/components/services/header/services-header";
 
 async function getData(clinicId: string): Promise<ServiceRow[]> {
     const services = await getServices({ userClinicId: clinicId });
@@ -23,7 +24,7 @@ export default async function ServicesPage() {
             <AdminTopbar />
 
             {/* Header */}
-            <PatientsHeader />
+            <ServicesHeader />
 
             {/* Stats */}
             {/* <Section title=""><StatsSection /></Section> */}
