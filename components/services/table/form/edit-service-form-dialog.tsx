@@ -28,6 +28,7 @@ import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { ServiceRow } from "../columns";
+import { useRouter } from "next/navigation";
 
 interface EditServiceFormDialogProps {
     children?: React.ReactNode;
@@ -52,21 +53,28 @@ export function EditServiceFormDialog({
             ...service,
         },
     });
+    const router = useRouter();
 
     const onSubmit = async (data: UpdateServiceInput) => {
-        const result = await updateServiceAction(service.id, data);
+        try {
+            const result = await updateServiceAction(service.id, data);
 
-        if (!result.success) {
-            console.error(result.error);
+            if (!result.success) {
+                console.error(result.error);
 
+                // TODO: Error Toast
+                return;
+            }
+
+            // TODO: Success Toast
+            console.log("Service updated successfully");
+            form.reset();
+            onOpenChange?.(false);
+            router.refresh();
+        } catch (error) {
+            console.error(error);
             // TODO: Error Toast
-            return;
         }
-
-        // TODO: Success Toast
-        console.log("Service updated successfully");
-        form.reset();
-        onOpenChange?.(false);
     };
 
     const handleOpenChange = (open: boolean) => {

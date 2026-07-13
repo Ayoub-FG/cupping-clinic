@@ -11,6 +11,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 interface DeleteServiceDialogProps {
@@ -27,26 +28,31 @@ export function DeleteServiceDialog({
     serviceName,
 }: DeleteServiceDialogProps) {
     const [isDeleting, setIsDeleting] = useState(false);
+    const router = useRouter();
 
     const handleDelete = async () => {
         if (!serviceId) return;
-
         setIsDeleting(true);
 
-        const result = await deleteServiceAction(serviceId);
+        try {
+            const result = await deleteServiceAction(serviceId);
 
-        setIsDeleting(false);
+            if (!result.success) {
+                console.error(result.error);
+                // TODO: Error Toast
+                return;
+            }
 
-        if (!result.success) {
-            console.error(result.error);
-
+            // TODO: Success Toast
+            console.log("Service deleted successfully");
+            onOpenChange(false);
+            router.refresh();
+        } catch (error) {
+            console.error(error);
             // TODO: Error Toast
-            return;
+        } finally {
+            setIsDeleting(false);
         }
-
-        // TODO: Success Toast
-        console.log("Service deleted successfully");
-        onOpenChange(false);
     };
 
     return (

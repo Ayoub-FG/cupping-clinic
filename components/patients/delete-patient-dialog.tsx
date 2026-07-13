@@ -11,6 +11,7 @@ import {
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 interface DeletePatientDialogProps {
@@ -27,26 +28,31 @@ export function DeletePatientDialog({
     patientName,
 }: DeletePatientDialogProps) {
     const [isDeleting, setIsDeleting] = useState(false);
+    const router = useRouter();
 
     const handleDelete = async () => {
         if (!patientId) return;
 
         setIsDeleting(true);
 
-        const result = await deletePatientAction(patientId);
+        try {
+            const result = await deletePatientAction(patientId);
+            if (!result.success) {
+                console.error(result.error);
+                // TODO: Error toast
+                return;
+            }
 
-        setIsDeleting(false);
-
-        if (!result.success) {
-            console.error(result.error);
-
-            // TODO: Error Toast
-            return;
+            // Success toast
+            console.log("Patient deleted successfully");
+            onOpenChange(false);
+            router.refresh();
+        } catch (error) {
+            console.error(error);
+            // Error toast
+        } finally {
+            setIsDeleting(false);
         }
-
-        // TODO: Success Toast
-        console.log("Patient deleted successfully");
-        onOpenChange(false);
     };
 
     return (

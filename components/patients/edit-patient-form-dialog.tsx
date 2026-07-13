@@ -37,6 +37,7 @@ import { Calendar } from "../ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
+import { useRouter } from "next/navigation";
 
 interface EditPatientFormDialogProps {
     children?: React.ReactNode;
@@ -62,20 +63,28 @@ export function EditPatientFormDialog({
         },
     });
 
+    const router = useRouter();
+
     const onSubmit = async (data: UpdatePatientInput) => {
-        const result = await updatePatientAction(patient.id, data);
+        try {
+            const result = await updatePatientAction(patient.id, data);
 
-        if (!result.success) {
-            console.error(result.error);
+            if (!result.success) {
+                console.error(result.error);
+                // TODO: Error toast
+                return;
+            }
 
-            // TODO: Error Toast
-            return;
+            // TODO: Success toast
+            console.log("Patient updated successfully");
+            router.refresh();
+        } catch (error) {
+            console.error(error);
+            // TODO: Success toast
+        } finally {
+            form.reset();
+            onOpenChange?.(false);
         }
-
-        // TODO: Success Toast
-        console.log("Patient updated successfully");
-        form.reset();
-        onOpenChange?.(false);
     };
 
     const handleOpenChange = (open: boolean) => {

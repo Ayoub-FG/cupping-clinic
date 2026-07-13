@@ -25,6 +25,7 @@ import {
 } from "@/lib/validations/service";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
@@ -47,20 +48,28 @@ export function CreateServiceFormDialog({
         },
     });
 
+    const router = useRouter();
+
     const onSubmit = async (data: CreateServiceInput) => {
-        const result = await createServiceAction(data);
+        try {
+            const result = await createServiceAction(data);
 
-        if (!result.success) {
-            console.error(result.error);
+            if (!result.success) {
+                console.error(result.error);
 
-            // TODO: Error Toast
-            return;
+                // TODO: Error Toast
+                return;
+            }
+
+            // TODO: Success Toast
+            console.log("Service created successfully");
+            form.reset();
+            setOpen(false);
+            router.refresh();
+        } catch (error) {
+            console.error(error);
+            // TODO: Error toast
         }
-
-        // TODO: Success Toast
-        console.log("Service created successfully");
-        form.reset();
-        setOpen(false);
     };
     const handleOpenChange = (open: boolean) => {
         if (!open) {
