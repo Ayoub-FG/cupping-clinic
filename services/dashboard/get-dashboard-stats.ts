@@ -1,34 +1,36 @@
 import { getDayRange, getMonthRange } from "@/lib/date";
 import { prisma } from "@/lib/prisma";
+import { subDays, subMonths } from "date-fns";
 
 interface GetDashboardStatsParams {
     clinicId: string;
 }
 
-export async function getDashboardStats({ clinicId }: GetDashboardStatsParams) {
-    /*
-    totalPatients
-    totalRevenueThisMonth
-    appointmentsToday
-    todaySessions
-    monthSessions
-  */
-    const now = new Date();
-
-    const { start: todayStart, end: todayEnd } = getDayRange(now);
-    const { start: thisMonthStart, end: thisMonthEnd } = getMonthRange(now);
-
-    const totalPatientsQuery = prisma.patient.count({
+interface CountPatientsOptions {
+    start?: Date;
+    end?: Date;
+}
+function countPatients(clinicId: string, options?: CountPatientsOptions) {
+    return prisma.patient.count({
         where: {
             clinicId,
+            isArchived: false,
+            ...(options && {
+                createdAt: {
+                    gte: options.start,
+                    lt: options.end,
+                },
+            }),
         },
     });
+}
 
-    const monthRevenueQuery = prisma.payment.aggregate({
+function monthRevenueQuery(clinicId: string, start: Date, end: Date) {
+    return prisma.payment.aggregate({
         where: {
             createdAt: {
-                gte: thisMonthStart,
-                lt: thisMonthEnd,
+                gte: start,
+                lt: end,
             },
             treatmentSession: {
                 clinicId,
@@ -38,41 +40,109 @@ export async function getDashboardStats({ clinicId }: GetDashboardStatsParams) {
             amount: true,
         },
     });
+}
 
-    const todaySessionsQuery = prisma.treatmentSession.count({
+function sessionsCountQuery(clinicId: string, start: Date, end: Date) {
+    return prisma.treatmentSession.count({
         where: {
             clinicId,
             scheduledAt: {
-                gte: todayStart,
-                lt: todayEnd,
+                gte: start,
+                lt: end,
             },
         },
     });
+}
 
-    const monthSessionsQuery = prisma.treatmentSession.count({
-        where: {
-            clinicId,
-            scheduledAt: {
-                gte: thisMonthStart,
-                lt: thisMonthEnd,
-            },
-        },
-    });
+function calculatePercentageChange(current: number, previous: number) {
+    if (previous === 0) {
+        if (current === 0) return 0;
+        return null;
+    }
 
-    const [totalPatients, monthRevenueResult, todaySessions, monthSessions] =
-        await Promise.all([
-            totalPatientsQuery,
-            monthRevenueQuery,
-            todaySessionsQuery,
-            monthSessionsQuery,
-        ]);
+    return (current - previous) / previous;
+}
 
-    const monthRevenue = monthRevenueResult._sum.amount?.toNumber() ?? 0;
+export async function getDashboardStats({ clinicId }: GetDashboardStatsParams) {
+    const now = new Date();
+
+    const { start: todayStart, end: todayEnd } = getDayRange(now);
+    const { start: yesterdayStart, end: yesterdayEnd } = getDayRange(
+        subDays(now, 1),
+    );
+
+    const { start: thisMonthStart, end: thisMonthEnd } = getMonthRange(now);
+    const { start: previousMonthStart, end: previousMonthEnd } = getMonthRange(
+        subMonths(now, 1),
+    );
+
+    const [
+        totalPatients,
+        totalPatientsTillPreviousMonth,
+
+        currentMonthRevenueResult,
+        previousMonthRevenueResult,
+
+        todaySessions,
+        yesterdaySessions,
+
+        currentMonthSessions,
+        previousMonthSessions,
+    ] = await Promise.all([
+        // Total Patients
+        countPatients(clinicId),
+        countPatients(clinicId, {
+            end: previousMonthEnd,
+        }),
+
+        // Month Revenue
+        monthRevenueQuery(clinicId, thisMonthStart, thisMonthEnd),
+        monthRevenueQuery(clinicId, previousMonthStart, previousMonthEnd),
+
+        // Today Sessions
+        sessionsCountQuery(clinicId, todayStart, todayEnd),
+        sessionsCountQuery(clinicId, yesterdayStart, yesterdayEnd),
+
+        // Month Sessions
+        sessionsCountQuery(clinicId, thisMonthStart, thisMonthEnd),
+        sessionsCountQuery(clinicId, previousMonthStart, previousMonthEnd),
+    ]);
+    const currentMonthRevenue =
+        currentMonthRevenueResult._sum.amount?.toNumber() ?? 0;
+
+    const previousMonthRevenue =
+        previousMonthRevenueResult._sum.amount?.toNumber() ?? 0;
 
     return {
-        totalPatients,
-        monthRevenue,
-        todaySessions,
-        monthSessions,
+        // Total patients are compared to total patients till the last day of previous month,
+        // So change rate represents the monthly increase
+        totalPatients: {
+            value: totalPatients,
+            change: calculatePercentageChange(
+                totalPatients,
+                totalPatientsTillPreviousMonth,
+            ),
+        },
+
+        todaySessions: {
+            value: todaySessions,
+            change: calculatePercentageChange(todaySessions, yesterdaySessions),
+        },
+
+        monthSessions: {
+            value: currentMonthSessions,
+            change: calculatePercentageChange(
+                currentMonthSessions,
+                previousMonthSessions,
+            ),
+        },
+
+        monthRevenue: {
+            value: currentMonthRevenue,
+            change: calculatePercentageChange(
+                currentMonthRevenue,
+                previousMonthRevenue,
+            ),
+        },
     };
 }
