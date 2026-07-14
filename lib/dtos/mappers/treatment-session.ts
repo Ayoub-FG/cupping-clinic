@@ -2,19 +2,13 @@ import {
     TreatmentSessionDto,
     TreatmentSessionPayload,
 } from "../treatment-session";
-import { toServiceDto } from "./service";
+import { toTreatmentSessionServiceDto } from "./treatment-session-service";
 
 export function toTreatmentSessionDto(
     treatment: TreatmentSessionPayload,
 ): TreatmentSessionDto {
     return {
         ...treatment,
-        services: treatment.services.map((s) => ({
-            ...s,
-            appliedPrice: Number(s.appliedPrice),
-            service: {
-                ...toServiceDto(s.service),
-            },
-        })),
+        services: treatment.services.map(toTreatmentSessionServiceDto),
     };
 }

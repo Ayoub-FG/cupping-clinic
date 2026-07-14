@@ -1,7 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { ServiceDto } from "./service";
 
-type TreatmentSessionServicePayload = Prisma.TreatmentSessionServiceGetPayload<{
+export type TreatmentSessionServicePayload = Prisma.TreatmentSessionServiceGetPayload<{
     include: {
         service: true;
     };
