@@ -2,16 +2,17 @@
 
 import { getSession } from "@/lib/auth/session";
 import { getCurrentUser } from "@/lib/auth/user";
+import { toTreatmentSessionDto } from "@/lib/dtos/mappers/treatment-session";
+import { TreatmentSessionDto } from "@/lib/dtos/treatment-session";
 import { failure, success } from "@/lib/helpers/action-result";
 import { ActionResult } from "@/lib/types/action-result";
 import { createTreatmentSessionSchema } from "@/lib/validations/treatment-session";
 import { createTreatmentSession } from "@/services/treatment-sessions/create-treatment-session";
-import { TreatmentSession } from "@prisma/client";
-import z from "zod";
+import { z } from "zod";
 
 export async function createTreatmentSessionAction(
     input: unknown,
-): Promise<ActionResult<TreatmentSession>> {
+): Promise<ActionResult<TreatmentSessionDto>> {
     // TODO: Use DTO instead
 
     // Validation
@@ -66,7 +67,7 @@ export async function createTreatmentSessionAction(
             },
         });
 
-        return success(treatmentSession);
+        return success(toTreatmentSessionDto(treatmentSession));
     } catch (error) {
         console.error(error);
         return failure("Internal Server Error", { code: "INTERNAL" });
