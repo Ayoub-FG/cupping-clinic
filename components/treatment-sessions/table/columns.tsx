@@ -1,5 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { priceFormatter } from "@/lib/currency";
+import { getArabicDates } from "@/lib/date";
 import { TreatmentSessionDto } from "@/lib/dtos/treatment-session";
 import { ColumnDef } from "@tanstack/react-table";
 import { Pencil, Trash2 } from "lucide-react";
@@ -17,7 +19,7 @@ const centered = (content: React.ReactNode) => (
     </div>
 );
 
-// TODO: 
+// TODO:
 const statusConfig: Record<
     string,
     {
@@ -60,7 +62,6 @@ export function getColumns({
             accessorKey: "services",
             header: () => centered("الخدمات"),
             meta: {
-                // hide on small screens if your DataTable reads meta.className
                 className: "hidden sm:table-cell",
             },
             cell: ({ row }) => {
@@ -70,14 +71,60 @@ export function getColumns({
                     <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-55">
                         {services.map((s) => (
                             <Badge
-                                key={s.service.id}
+                                key={s.serviceId}
                                 variant="outline"
                                 className="whitespace-nowrap"
                             >
                                 {s.service.name}
+                                {s.quantity > 1
+                                    ? ` ×${s.quantity}`
+                                    : ""}
                             </Badge>
                         ))}
                     </div>,
+                );
+            },
+        },
+        {
+            id: "total",
+            header: () => centered("الإجمالي"),
+            meta: {
+                className: "hidden md:table-cell",
+            },
+            cell: ({ row }) => {
+                const total = row.original.services.reduce(
+                    (sum, s) =>
+                        sum + Number(s.appliedPrice) * (s.quantity ?? 0),
+                    0,
+                );
+
+                return centered(
+                    <span className="font-medium whitespace-nowrap">
+                        {priceFormatter.format(total)}
+                    </span>,
+                );
+            },
+        },
+        {
+            accessorKey: "scheduledAt",
+            header: () => centered("موعد الجلسة"),
+            meta: {
+                className: "hidden lg:table-cell",
+            },
+            cell: ({ row }) => {
+                const scheduledAt = row.original.scheduledAt;
+
+                if (!scheduledAt) {
+                    return <span className="whitespace-nowrap text-sm">/</span>;
+                }
+
+                const { gregorian, hijri } = getArabicDates(scheduledAt);
+
+                return centered(
+                    <span className="whitespace-nowrap text-sm flex flex-col gap-2">
+                        <span>{gregorian}</span>
+                        <span>{hijri}</span>
+                    </span>,
                 );
             },
         },
