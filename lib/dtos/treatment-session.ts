@@ -17,6 +17,24 @@ export type TreatmentSessionDto = Omit<
     TreatmentSessionPayload,
     "patient" | "services"
 > & {
-    patient: PatientDto;
-    services: TreatmentSessionServiceDto[];
+    patient: Partial<PatientDto>;
+    services: Partial<TreatmentSessionServiceDto>[];
 };
+
+// type TreatmentSessionPatientDto = Pick<
+//     PatientDto,
+//     "firstName" | "lastName" | "phone"
+// >;
+
+// type TreatmentSessionServiceInfoDto = Pick<
+//     TreatmentSessionServiceDto,
+//     "quantity" | "appliedPrice" | "service"
+// >;
+
+// export type TreatmentSessionDto = Omit<
+//     TreatmentSessionPayload,
+//     "patient" | "services"
+// > & {
+//     patient: TreatmentSessionPatientDto;
+//     services: TreatmentSessionServiceInfoDto[];
+// };

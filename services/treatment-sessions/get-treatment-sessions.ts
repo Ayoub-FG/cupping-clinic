@@ -33,27 +33,34 @@ export async function getTreatmentSessions({
     return prisma.treatmentSession.findMany({
         where,
         include: {
-            patient: {
-                select: {
-                    firstName: true,
-                    lastName: true,
-                    phone: true,
+            // patient: {
+            //     select: {
+            //         firstName: true,
+            //         lastName: true,
+            //         phone: true,
+            //     },
+            // },
+            patient: true,
+            services: {
+                include: {
+                    service: true,
                 },
             },
 
-            services: {
-                select: {
-                    quantity: true,
-                    appliedPrice: true,
-                    service: {
-                        select: {
-                            id: true,
-                            name: true,
-                            price: true,
-                        },
-                    },
-                },
-            },
+            // services: {
+            //     select: {
+            //         quantity: true,
+            //         appliedPrice: true,
+            //         // service: true,
+            //         service: {
+            //             select: {
+            //                 id: true,
+            //                 name: true,
+            //                 price: true,
+            //             },
+            //         },
+            //     },
+            // },
         },
         orderBy: {
             [orderBy]: order,
