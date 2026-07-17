@@ -1,5 +1,7 @@
+import { PaginatedResult } from "@/lib/types/pagination";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
+import { TreatmentSessionPayload } from "@/lib/dtos/treatment-session";
 
 interface GetTreatmentSessionsParams {
     userClinicId: string;
@@ -18,54 +20,48 @@ export async function getTreatmentSessions({
     order = "desc",
     page = 1,
     limit = 10,
-}: GetTreatmentSessionsParams) {
-    const where: Prisma.TreatmentSessionWhereInput = {};
+}: GetTreatmentSessionsParams): Promise<
+    PaginatedResult<TreatmentSessionPayload>
+> {
+    const where: Prisma.TreatmentSessionWhereInput = {
+        clinicId: userClinicId,
+    };
 
-    where.clinicId = userClinicId;
+    // TODO: search & filters
 
-    // TODO: FILTERS & SEARCH
-
-    // const q = search?.trim();
-
-    // if (q) {
-    // }
-
-    return prisma.treatmentSession.findMany({
-        where,
-        include: {
-            // patient: {
-            //     select: {
-            //         firstName: true,
-            //         lastName: true,
-            //         phone: true,
-            //     },
-            // },
-            patient: true,
-            services: {
-                include: {
-                    service: true,
+    const [data, totalItems] = await prisma.$transaction([
+        prisma.treatmentSession.findMany({
+            where,
+            include: {
+                patient: true,
+                services: {
+                    include: {
+                        service: true,
+                    },
                 },
             },
+            orderBy: {
+                [orderBy]: order,
+            },
+            skip: Math.max(0, (page - 1) * limit),
+            take: Math.min(Math.max(limit, 1), 100),
+        }),
+        prisma.treatmentSession.count({ where }),
+    ]);
 
-            // services: {
-            //     select: {
-            //         quantity: true,
-            //         appliedPrice: true,
-            //         // service: true,
-            //         service: {
-            //             select: {
-            //                 id: true,
-            //                 name: true,
-            //                 price: true,
-            //             },
-            //         },
-            //     },
-            // },
+    const pageSize = limit;
+    const currentPage = page;
+    const totalPages = pageSize === 0 ? 1 : Math.ceil(totalItems / pageSize);
+
+    return {
+        data,
+        pagination: {
+            page: currentPage,
+            pageSize,
+            totalItems,
+            totalPages,
+            hasPreviousPage: currentPage > 1,
+            hasNextPage: currentPage < totalPages,
         },
-        orderBy: {
-            [orderBy]: order,
-        },
-        skip: Math.max(0, (page - 1) * limit),
-        take: Math.min(Math.max(limit, 1), 100),
-    });
+    };
 }

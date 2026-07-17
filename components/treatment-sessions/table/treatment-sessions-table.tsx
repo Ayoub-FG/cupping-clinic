@@ -12,18 +12,25 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { DataTable } from "@/components/ui/data-table";
+import { DataTable } from "@/components/ui/data-table/data-table";
 // import { deleteTreatmentSession } from "@/actions/treatment-sessions/";
 import { getColumns, TreatmentSessionRow } from "./columns"; // adjust path to where getColumns lives
+import { DataTableToolbar } from "@/components/ui/data-table/data-table-toolbar";
+import { DataTablePagination } from "@/components/ui/data-table/data-table-pagination";
+import { PaginatedResult } from "@/lib/types/pagination";
+import { TreatmentSessionDto } from "@/lib/dtos/treatment-session";
 
 interface TreatmentSessionsTableProps {
-    data: TreatmentSessionRow[];
+    // data: TreatmentSessionRow[];
     onEdit?: (session: TreatmentSessionRow) => void;
+    result: PaginatedResult<TreatmentSessionDto>;
 }
 
 export function TreatmentSessionsTable({
-    data,
+    // data,
     onEdit,
+
+    result,
 }: TreatmentSessionsTableProps) {
     const [sessionToDelete, setSessionToDelete] =
         useState<TreatmentSessionRow | null>(null);
@@ -54,9 +61,17 @@ export function TreatmentSessionsTable({
     });
 
     return (
-        <>
-            <DataTable columns={columns} data={data} />
+        <div className="space-y-6">
+            {/* TODO: Add Toolbar */}
+            <DataTableToolbar />
 
+            {/* DataTable */}
+            <DataTable columns={columns} data={result.data} />
+
+            {/* TODO: Add Pagination */}
+            <DataTablePagination pagination={result.pagination} />
+
+            {/* Delete Session Dialog */}
             <AlertDialog
                 open={!!sessionToDelete}
                 onOpenChange={(open) => !open && setSessionToDelete(null)}
@@ -83,6 +98,6 @@ export function TreatmentSessionsTable({
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
-        </>
+        </div>
     );
 }

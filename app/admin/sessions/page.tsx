@@ -10,14 +10,17 @@ export default async function SessionsPage() {
     if (!userClinicId) {
         return;
     }
-    const data = (await getTreatmentSessions({ userClinicId })).map((ts) =>
-        toTreatmentSessionDto(ts),
-    );
+
+    const result = await getTreatmentSessions({ userClinicId });
 
     return (
         <>
-            <TreatmentSessionsTable data={data} />
-            {/* {JSON.stringify(data)} */}
+            <TreatmentSessionsTable
+                result={{
+                    ...result,
+                    data: result.data.map((ts) => toTreatmentSessionDto(ts)),
+                }}
+            />
         </>
     );
 }
