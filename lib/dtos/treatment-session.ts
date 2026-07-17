@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 import { PatientDto } from "./patient";
 import { TreatmentSessionServiceDto } from "./treatment-session-service";
+import { ServiceDto } from "./service";
 
 export type TreatmentSessionPayload = Prisma.TreatmentSessionGetPayload<{
     include: {
@@ -17,24 +18,13 @@ export type TreatmentSessionDto = Omit<
     TreatmentSessionPayload,
     "patient" | "services"
 > & {
-    patient: Partial<PatientDto>;
-    services: Partial<TreatmentSessionServiceDto>[];
+    patient: Pick<PatientDto, "id" | "firstName" | "lastName" | "phone">;
+    services: Array<
+        Pick<
+            TreatmentSessionServiceDto,
+            "serviceId" | "quantity" | "appliedPrice"
+        > & {
+            service: Pick<ServiceDto, "name">;
+        }
+    >;
 };
-
-// type TreatmentSessionPatientDto = Pick<
-//     PatientDto,
-//     "firstName" | "lastName" | "phone"
-// >;
-
-// type TreatmentSessionServiceInfoDto = Pick<
-//     TreatmentSessionServiceDto,
-//     "quantity" | "appliedPrice" | "service"
-// >;
-
-// export type TreatmentSessionDto = Omit<
-//     TreatmentSessionPayload,
-//     "patient" | "services"
-// > & {
-//     patient: TreatmentSessionPatientDto;
-//     services: TreatmentSessionServiceInfoDto[];
-// };
