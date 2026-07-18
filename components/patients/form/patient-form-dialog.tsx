@@ -83,7 +83,14 @@ export function PatientFormDialog({
     // Re-sync the form whenever the dialog opens for a (possibly different) patient
     useEffect(() => {
         if (open) {
-            form.reset({ ...emptyValues, ...defaultValues });
+            form.reset({
+                ...emptyValues,
+                ...defaultValues,
+                email: defaultValues?.email ?? undefined,
+                address: defaultValues?.address ?? undefined,
+                dateOfBirth: defaultValues?.dateOfBirth ?? undefined,
+                gender: defaultValues?.gender ?? undefined,
+            });
         }
     }, [open, defaultValues, form]);
 

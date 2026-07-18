@@ -1,12 +1,12 @@
 "use client";
 
 import { ColumnDef } from "@tanstack/react-table";
-import type { Patient } from "@prisma/client";
 import { Button } from "@/components/ui/button";
 import { Eye, Pencil, Trash2 } from "lucide-react";
 import { UpdatePatientTrigger } from "../update-patient-trigger";
+import { PatientDto } from "@/lib/dtos/patient";
 
-export type PatientRow = Patient & {
+export type PatientRow = Partial<PatientDto> & {
     sessionsCount: number;
 };
 
@@ -79,7 +79,7 @@ export function getColumns({
                             variant="ghost"
                             size="icon"
                             className="h-8 w-8 text-muted-foreground hover:text-foreground"
-                            onClick={() => onView?.(patient.id)}
+                            onClick={() => onView?.(patient.id ?? "")}
                             aria-label="عرض الملف"
                         >
                             <Eye className="h-4 w-4" />

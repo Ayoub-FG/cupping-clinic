@@ -1,4 +1,3 @@
-import { PatientRow } from "@/components/patients/table/columns";
 import { PatientsHeader } from "@/components/patients/header/patients-header";
 import { FixedAddPatientButton } from "@/components/patients/fixed-add-patient-button";
 import { Section } from "@/components/section";
@@ -8,8 +7,11 @@ import { getPatients } from "@/services/patients/get-patients";
 import { getCurrentUser } from "@/lib/auth/user";
 import { PatientsTableToolbar } from "@/components/patients/table/patients-table-toolbar";
 import { Gender, Prisma } from "@prisma/client";
-import { PatientsList } from "@/components/patients/patients-list";
 import { getDashboardStats } from "@/services/dashboard/get-dashboard-stats";
+import { PaginatedResult } from "@/lib/types/pagination";
+import { PatientDto } from "@/lib/dtos/patient";
+import { toPatientDto } from "@/lib/dtos/mappers/patient";
+import { PatientsTable } from "@/components/patients/table/patients-table";
 
 type PatientsPageProps = {
     searchParams: Promise<{
@@ -35,11 +37,8 @@ async function getData({
     gender?: Gender;
     page?: number;
     limit?: number;
-}): Promise<PatientRow[]> {
-    console.log("++++++++++++++++++++++++++++++++");
-    console.log(gender);
-    console.log("++++++++++++++++++++++++++++++++");
-    const patients = await getPatients({
+}): Promise<PaginatedResult<PatientDto>> {
+    const result = await getPatients({
         userClinicId: clinicId,
         search,
         gender,
@@ -48,7 +47,7 @@ async function getData({
         order,
         orderBy,
     });
-    return patients.map((p) => ({ ...p, sessionsCount: 1 }));
+    return { ...result, data: result.data.map((p) => toPatientDto(p)) };
 }
 
 export default async function PatientsPage({
@@ -58,7 +57,7 @@ export default async function PatientsPage({
     const user = await getCurrentUser();
 
     const obj = { ...params };
-    const data = await getData({
+    const result = await getData({
         clinicId: user.clinicId!,
         ...obj,
     });
@@ -85,7 +84,11 @@ export default async function PatientsPage({
             <Section title="لائحة المرضى">
                 <div className="space-y-4">
                     <PatientsTableToolbar />
-                    <PatientsList data={data} />
+                    {/* <PatientsList
+                        data={data.map((p) => ({ ...p, sessionsCount: 1 }))}
+                    /> */}
+
+                    <PatientsTable result={result} />
                 </div>
             </Section>
 

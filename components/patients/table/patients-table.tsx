@@ -1,90 +1,66 @@
 "use client";
 
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableFooter,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from "@/components/ui/table";
-import {
-    ColumnDef,
-    flexRender,
-    getCoreRowModel,
-    useReactTable,
-} from "@tanstack/react-table";
+import { useState } from "react";
 
-interface PatientsTableProps<TData, TValues> {
-    columns: ColumnDef<TData, TValues>[];
-    data: TData[];
+import { DataTable } from "@/components/ui/data-table/data-table";
+import { getColumns, PatientRow } from "./columns"; // adjust path to where getColumns lives
+import { DataTableToolbar } from "@/components/ui/data-table/data-table-toolbar";
+import { DataTablePagination } from "@/components/ui/data-table/data-table-pagination";
+import { PaginatedResult } from "@/lib/types/pagination";
+import { PatientDto } from "@/lib/dtos/patient";
+import { DeletePatientDialog } from "../delete-patient-dialog";
+
+interface PatientsTableProps {
+    // data: PatientRow[];
+    onEdit?: (session: PatientRow) => void;
+    result: PaginatedResult<PatientDto>;
 }
 
-export function PatientsTable<TData, TValue>({
-    columns,
-    data,
-}: PatientsTableProps<TData, TValue>) {
-    const table = useReactTable({
-        data,
-        columns,
-        getCoreRowModel: getCoreRowModel(),
+export function PatientsTable({
+    onEdit,
+
+    result,
+}: PatientsTableProps) {
+    const [patientToDelete, setPatientToDelete] = useState<PatientRow | null>(
+        null,
+    );
+
+    const handleDeleteRequest = (session: PatientRow) => {
+        setPatientToDelete(session);
+    };
+
+    const columns = getColumns({
+        onEdit,
+        onDelete: handleDeleteRequest,
     });
 
     return (
-        <div className="overlvlow-hidden rounded-md border">
-            <Table>
-                {/* Header */}
-                <TableHeader>
-                    {table.getHeaderGroups().map((headerGroup) => (
-                        <TableRow key={headerGroup.id}>
-                            {headerGroup.headers.map((header) => (
-                                <TableHead key={header.id}>
-                                    {header.isPlaceholder
-                                        ? null
-                                        : flexRender(
-                                              header.column.columnDef.header,
-                                              header.getContext(),
-                                          )}
-                                </TableHead>
-                            ))}
-                        </TableRow>
-                    ))}
-                </TableHeader>
+        <div className="space-y-6">
+            {/* TODO: Add Toolbar */}
+            <DataTableToolbar />
 
-                {/* Bodey */}
-                <TableBody>
-                    {table.getRowModel().rows?.length ? (
-                        table.getRowModel().rows.map((row) => (
-                            <TableRow
-                                key={row.id}
-                                data-state={row.getIsSelected() && "selected"}
-                            >
-                                {row.getVisibleCells().map((cell) => (
-                                    <TableCell key={cell.id}>
-                                        {flexRender(
-                                            cell.column.columnDef.cell,
-                                            cell.getContext(),
-                                        )}
-                                    </TableCell>
-                                ))}
-                            </TableRow>
-                        ))
-                    ) : (
-                        <TableRow>
-                            <TableCell
-                                colSpan={columns.length}
-                                className="h-24 text-center"
-                            >
-                                No results.
-                            </TableCell>
-                        </TableRow>
-                    )}
-                </TableBody>
+            {/* DataTable */}
+            <DataTable
+                columns={columns}
+                data={result.data.map((p) => ({ ...p, sessionsCount: 1 }))}
+            />
 
-                {/* Footer */}
-                <TableFooter></TableFooter>
-            </Table>
+            {/* DataTable Pagination */}
+            <DataTablePagination pagination={result.pagination} />
+
+            {/* Delete Session Dialog */}
+            <DeletePatientDialog
+                open={!!patientToDelete}
+                onOpenChange={(open) => {
+                    if (!open) setPatientToDelete(null);
+                }}
+                patientId={patientToDelete?.id ?? null}
+                patientName={
+                    patientToDelete
+                        ? `${patientToDelete.firstName} ${patientToDelete.lastName}`
+                        : undefined
+                }
+            />
         </div>
     );
 }

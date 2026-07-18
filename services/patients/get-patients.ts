@@ -1,4 +1,6 @@
+import { PatientPayload } from "@/lib/dtos/patient";
 import { prisma } from "@/lib/prisma";
+import { PaginatedResult } from "@/lib/types/pagination";
 import { Gender, Prisma } from "@prisma/client";
 
 interface GetPatientsParams {
@@ -23,14 +25,8 @@ export async function getPatients({
     order = "desc",
     page = 1,
     limit = 10,
-}: GetPatientsParams) {
-    const where: Prisma.PatientWhereInput = {};
-
-    console.log("====================");
-    console.log(gender);
-    console.log("====================");
-
-    where.clinicId = userClinicId;
+}: GetPatientsParams): Promise<PaginatedResult<PatientPayload>> {
+    const where: Prisma.PatientWhereInput = { clinicId: userClinicId };
 
     const q = search?.trim();
 
@@ -50,13 +46,35 @@ export async function getPatients({
         where.isArchived = false;
     }
 
-    return await prisma.patient.findMany({
-        where,
-        orderBy: {
-            [orderBy]: order,
+    const [data, totalItems] = await prisma.$transaction([
+        // Find Patients
+        prisma.patient.findMany({
+            where,
+            orderBy: {
+                [orderBy]: order,
+            },
+            skip: Math.max(0, (page - 1) * limit),
+            // skip: (page - 1) * limit,
+            take: Math.min(Math.max(limit, 1), 100),
+        }),
+
+        // Total Patients
+        prisma.patient.count({ where }),
+    ]);
+
+    const pageSize = limit;
+    const currentPage = page;
+    const totalPages = pageSize === 0 ? 1 : Math.ceil(totalItems / pageSize);
+
+    return {
+        data,
+        pagination: {
+            page: currentPage,
+            pageSize,
+            totalItems,
+            totalPages,
+            hasPreviousPage: currentPage > 1,
+            hasNextPage: currentPage < totalPages,
         },
-        skip: Math.max(0, (page - 1) * limit),
-        // skip: (page - 1) * limit,
-        take: Math.min(Math.max(limit, 1), 100),
-    });
+    };
 }
