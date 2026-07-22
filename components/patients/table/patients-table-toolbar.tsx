@@ -1,160 +1,35 @@
-"use client";
-
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Search, ArrowUpDown, RotateCw } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select";
+    DatatableToolbar,
+    FilterConfig,
+    SortOption,
+} from "@/components/ui/data-table/data-table-toolbar";
 
-type Gender = "all" | "male" | "female";
-
-const sortOptions = [
+const patientSortOptions: SortOption[] = [
     { value: "createdAt-desc", label: "الأحدث إضافة" },
     { value: "createdAt-asc", label: "الأقدم إضافة" },
     { value: "firstName-asc", label: "الاسم (أ - ي)" },
     { value: "firstName-desc", label: "الاسم (ي - أ)" },
-] as const;
+];
+
+const patientFilters: FilterConfig[] = [
+    {
+        key: "gender",
+        label: "الجنس",
+        placeholder: "الجنس",
+        options: [
+            { value: "all", label: "الكل" },
+            { value: "male", label: "ذكر" },
+            { value: "female", label: "أنثى" },
+        ],
+    },
+];
 
 export function PatientsTableToolbar() {
-    const router = useRouter();
-    const pathname = usePathname();
-    const searchParams = useSearchParams();
-    const [isPending, startTransition] = useTransition();
-    const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-    const search = searchParams.get("search") ?? "";
-    const gender = (searchParams.get("gender") as Gender) ?? "all";
-    const orderBy = searchParams.get("orderBy") ?? "createdAt";
-    const order = searchParams.get("order") ?? "desc";
-
-    const [searchValue, setSearchValue] = useState(search);
-
-    const updateParams = useCallback(
-        (updates: Record<string, string | null>) => {
-            const params = new URLSearchParams(searchParams.toString());
-
-            for (const [key, value] of Object.entries(updates)) {
-                if (value === null || value === "") {
-                    params.delete(key);
-                } else {
-                    params.set(key, value);
-                }
-            }
-
-            // Any filter/search/sort change should reset pagination back to page 1
-            params.set("page", "1");
-
-            startTransition(() => {
-                router.replace(`${pathname}?${params.toString()}`, {
-                    scroll: false,
-                });
-            });
-        },
-        [router, pathname, searchParams],
-    );
-
-    const handleSearchChange = (value: string) => {
-        if (debounceRef.current) clearTimeout(debounceRef.current);
-        debounceRef.current = setTimeout(() => {
-            updateParams({ search: value || null });
-        }, 350);
-    };
-
-    const handleReset = () => {
-        if (debounceRef.current) clearTimeout(debounceRef.current);
-        startTransition(() => {
-            router.replace(pathname, { scroll: false });
-        });
-    };
-
-    const hasActiveFilters =
-        search ||
-        gender !== "all" ||
-        orderBy !== "createdAt" ||
-        order !== "desc";
-
-    useEffect(() => {
-        setSearchValue(search);
-    }, [search]);
-
     return (
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            {/* Search */}
-            <div className="relative w-full sm:max-w-xs">
-                <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-
-                <Input
-                    value={searchValue}
-                    placeholder="ابحث بالاسم أو رقم الهاتف..."
-                    onChange={(e) => {
-                        const value = e.target.value;
-                        setSearchValue(value);
-                        handleSearchChange(value);
-                    }}
-                    className="pe-3 ps-9"
-                />
-            </div>
-
-            <div className="flex items-center gap-2">
-                {/* Gender filter */}
-                <Select
-                    value={gender}
-                    onValueChange={(value) =>
-                        updateParams({ gender: value === "all" ? null : value })
-                    }
-                >
-                    <SelectTrigger className="w-32">
-                        <SelectValue placeholder="الجنس" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="all">الكل</SelectItem>
-                        <SelectItem value="male">ذكر</SelectItem>
-                        <SelectItem value="female">أنثى</SelectItem>
-                    </SelectContent>
-                </Select>
-
-                {/* Sort */}
-                <Select
-                    value={`${orderBy}-${order}`}
-                    onValueChange={(value) => {
-                        const [newOrderBy, newOrder] = value!.split("-");
-                        updateParams({ orderBy: newOrderBy, order: newOrder });
-                    }}
-                >
-                    <SelectTrigger className="w-40">
-                        <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
-                        <SelectValue placeholder="الترتيب" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        {sortOptions.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                                {option.label}
-                            </SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
-
-                {/* Reset */}
-                {hasActiveFilters && (
-                    <Button
-                        variant="ghost"
-                        size="icon"
-                        aria-label="إعادة تعيين الفلاتر"
-                        onClick={handleReset}
-                        disabled={isPending}
-                        className="text-muted-foreground"
-                    >
-                        <RotateCw className="h-4 w-4" />
-                    </Button>
-                )}
-            </div>
-        </div>
+        <DatatableToolbar
+            searchPlaceholder="ابحث بالاسم أو رقم الهاتف..."
+            filters={patientFilters}
+            sortOptions={patientSortOptions}
+        />
     );
 }

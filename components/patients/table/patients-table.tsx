@@ -3,15 +3,14 @@
 import { useState } from "react";
 
 import { DataTable } from "@/components/ui/data-table/data-table";
-import { getColumns, PatientRow } from "./columns"; // adjust path to where getColumns lives
-import { DataTableToolbar } from "@/components/ui/data-table/data-table-toolbar";
+import { getColumns, PatientRow } from "./columns";
 import { DataTablePagination } from "@/components/ui/data-table/data-table-pagination";
 import { PaginatedResult } from "@/lib/types/pagination";
 import { PatientDto } from "@/lib/dtos/patient";
 import { DeletePatientDialog } from "../delete-patient-dialog";
+import { PatientsTableToolbar } from "./patients-table-toolbar";
 
 interface PatientsTableProps {
-    // data: PatientRow[];
     onEdit?: (session: PatientRow) => void;
     result: PaginatedResult<PatientDto>;
 }
@@ -36,8 +35,8 @@ export function PatientsTable({
 
     return (
         <div className="space-y-6">
-            {/* TODO: Add Toolbar */}
-            <DataTableToolbar />
+            {/* Datatable Toolbar */}
+            <PatientsTableToolbar />
 
             {/* DataTable */}
             <DataTable

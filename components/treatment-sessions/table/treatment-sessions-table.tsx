@@ -15,10 +15,10 @@ import {
 import { DataTable } from "@/components/ui/data-table/data-table";
 // import { deleteTreatmentSession } from "@/actions/treatment-sessions/";
 import { getColumns, TreatmentSessionRow } from "./columns"; // adjust path to where getColumns lives
-import { DataTableToolbar } from "@/components/ui/data-table/data-table-toolbar";
 import { DataTablePagination } from "@/components/ui/data-table/data-table-pagination";
 import { PaginatedResult } from "@/lib/types/pagination";
 import { TreatmentSessionDto } from "@/lib/dtos/treatment-session";
+import { TreatmentSessionsTableToolbar } from "./treatment-sessions-table-toolbar";
 
 interface TreatmentSessionsTableProps {
     // data: TreatmentSessionRow[];
@@ -48,6 +48,7 @@ export function TreatmentSessionsTable({
                 // await deleteTreatmentSession(sessionToDelete.id);
                 toast.success("تم حذف الجلسة بنجاح");
             } catch (error) {
+                console.error(error);
                 toast.error("حدث خطأ أثناء حذف الجلسة");
             } finally {
                 setSessionToDelete(null);
@@ -62,8 +63,8 @@ export function TreatmentSessionsTable({
 
     return (
         <div className="space-y-6">
-            {/* TODO: Add Toolbar */}
-            <DataTableToolbar />
+            {/* Datatable Toolbar */}
+            <TreatmentSessionsTableToolbar />
 
             {/* DataTable */}
             <DataTable columns={columns} data={result.data} />
