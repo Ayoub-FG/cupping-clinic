@@ -17,7 +17,7 @@ type PatientsPageProps = {
     searchParams: Promise<{
         search?: string;
         gender?: Gender;
-        page?: number;
+        page?: string;
     }>;
 };
 
@@ -56,10 +56,13 @@ export default async function PatientsPage({
     const params = await searchParams;
     const user = await getCurrentUser();
 
-    const obj = { ...params };
+    const page = Math.max(1, Number(params.page) || 1);
+
     const result = await getData({
         clinicId: user.clinicId!,
-        ...obj,
+        search: params.search,
+        gender: params.gender,
+        page,
     });
 
     const clinicId = user.clinicId;
@@ -83,7 +86,7 @@ export default async function PatientsPage({
             {/* Patients List */}
             <Section title="لائحة المرضى">
                 <div className="space-y-4">
-                    <PatientsTableToolbar />
+                    {/* <PatientsTableToolbar /> */}
                     {/* <PatientsList
                         data={data.map((p) => ({ ...p, sessionsCount: 1 }))}
                     /> */}
