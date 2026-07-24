@@ -85,11 +85,6 @@ export default async function PatientsPage({
             {/* Patients List */}
             <Section title="لائحة المرضى">
                 <div className="space-y-4">
-                    {/* <PatientsTableToolbar /> */}
-                    {/* <PatientsList
-                        data={data.map((p) => ({ ...p, sessionsCount: 1 }))}
-                    /> */}
-
                     <PatientsTable result={result} />
                 </div>
             </Section>

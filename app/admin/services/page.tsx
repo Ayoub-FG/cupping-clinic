@@ -35,7 +35,7 @@ export default async function ServicesPage() {
                 <ServicesView data={data} />
             </Section>
 
-            <CreateServiceFloatingButton />
+            {/* <CreateServiceFloatingButton /> */}
         </div>
     );
 }
