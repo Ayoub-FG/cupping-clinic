@@ -3,7 +3,7 @@ import { DatatableToolbar } from "@/components/ui/data-table/data-table-toolbar"
 export function TreatmentSessionsTableToolbar() {
     return (
         <DatatableToolbar
-            searchPlaceholder="ابحث باسم المريض..."
+            searchPlaceholder="ابحث باسم المريض، رقم الهاتف أو الإيمايل..."
             filters={[
                 {
                     key: "status",

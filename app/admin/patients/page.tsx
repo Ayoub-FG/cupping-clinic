@@ -5,7 +5,6 @@ import { StatsSection } from "@/components/stats-section";
 import { AdminTopbar } from "@/components/admin-topbar";
 import { getPatients } from "@/services/patients/get-patients";
 import { getCurrentUser } from "@/lib/auth/user";
-import { PatientsTableToolbar } from "@/components/patients/table/patients-table-toolbar";
 import { Gender, Prisma } from "@prisma/client";
 import { getDashboardStats } from "@/services/dashboard/get-dashboard-stats";
 import { PaginatedResult } from "@/lib/types/pagination";

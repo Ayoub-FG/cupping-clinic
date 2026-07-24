@@ -18,6 +18,7 @@ export async function getTreatmentSessions({
     userClinicId,
     orderBy = "createdAt",
     order = "desc",
+    search,
     page = 1,
     limit = 10,
 }: GetTreatmentSessionsParams): Promise<
@@ -28,6 +29,37 @@ export async function getTreatmentSessions({
     };
 
     // TODO: search & filters
+    const q = search?.trim();
+    if (q) {
+        where.patient = {
+            OR: [
+                {
+                    firstName: {
+                        contains: q,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    lastName: {
+                        contains: q,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    email: {
+                        contains: q,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    phone: {
+                        contains: q,
+                        mode: "insensitive",
+                    },
+                },
+            ],
+        };
+    }
 
     const [data, totalItems] = await prisma.$transaction([
         prisma.treatmentSession.findMany({
