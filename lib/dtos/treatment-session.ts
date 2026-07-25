@@ -18,7 +18,8 @@ export type TreatmentSessionDto = Omit<
     TreatmentSessionPayload,
     "patient" | "services"
 > & {
-    patient: Pick<PatientDto, "id" | "firstName" | "lastName" | "phone">;
+    // patient: Pick<PatientDto, "id" | "firstName" | "lastName" | "phone">;
+    patient: PatientDto;
     services: Array<
         Pick<
             TreatmentSessionServiceDto,

@@ -6,7 +6,8 @@ import { toTreatmentSessionDto } from "@/lib/dtos/mappers/treatment-session";
 import { TreatmentSessionDto } from "@/lib/dtos/treatment-session";
 import { failure, success } from "@/lib/helpers/action-result";
 import { ActionResult } from "@/lib/types/action-result";
-import { createTreatmentSessionSchema } from "@/lib/validations/treatment-session";
+// import { createTreatmentSessionSchema } from "@/lib/validations/treatment-session";
+import { createSessionSchema } from "@/lib/validations/session";
 import { createTreatmentSession } from "@/services/treatment-sessions/create-treatment-session";
 import { z } from "zod";
 
@@ -16,7 +17,7 @@ export async function createTreatmentSessionAction(
     // TODO: Use DTO instead
 
     // Validation
-    const validated = createTreatmentSessionSchema.safeParse(input);
+    const validated = createSessionSchema.safeParse(input);
 
     if (!validated.success) {
         return failure("Validation failed", {

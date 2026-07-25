@@ -21,7 +21,7 @@ export const createPatientSchema = z.object({
 
     email: z.email().optional(),
     address: z.string().trim().max(255).optional(),
-    dateOfBirth: z.coerce.date().optional(),
+    dateOfBirth: z.date().optional(),
     gender: z.enum(["MALE", "FEMALE"]).optional(),
 });
 

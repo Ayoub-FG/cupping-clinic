@@ -1,77 +1,85 @@
 import { prisma } from "@/lib/prisma";
-import { CreateTreatmentSessionInput } from "@/lib/validations/treatment-session";
+import { type CreateSessionInput } from "@/lib/validations/session";
 
 interface CreateTreatmentSessionParams {
     clinicId: string;
-    data: CreateTreatmentSessionInput;
+    data: CreateSessionInput;
 }
-
 export async function createTreatmentSession({
     clinicId,
     data,
 }: CreateTreatmentSessionParams) {
-    return prisma.$transaction(async (tx) => {
-        // Try to find an existing patient
-        const existingPatient = await tx.patient.findFirst({
+    const session = await prisma.$transaction(async (tx) => {
+        // Find-or-create the patient, scoped to this clinic, by
+        // firstName + lastName + phone (no explicit patientId from the client).
+        let patient = await tx.patient.findFirst({
             where: {
                 clinicId,
                 firstName: data.patient.firstName,
                 lastName: data.patient.lastName,
                 phone: data.patient.phone,
-                isArchived: false,
-            },
-            select: {
-                id: true,
             },
         });
 
-        const patientId =
-            existingPatient?.id ??
-            (
-                await tx.patient.create({
-                    data: {
-                        clinicId,
-                        firstName: data.patient.firstName,
-                        lastName: data.patient.lastName,
-                        phone: data.patient.phone,
-                    },
-                    select: {
-                        id: true,
-                    },
-                })
-            ).id;
+        if (!patient) {
+            patient = await tx.patient.create({
+                data: {
+                    clinicId,
+                    firstName: data.patient.firstName,
+                    lastName: data.patient.lastName,
+                    phone: data.patient.phone,
+                    email: data.patient.email,
+                    address: data.patient.address,
+                    dateOfBirth: data.patient.dateOfBirth,
+                    gender: data.patient.gender ?? "MALE",
+                },
+            });
+        }
 
-        return tx.treatmentSession.create({
+        const created = await tx.treatmentSession.create({
             data: {
                 clinicId,
-                patientId,
+                patientId: patient.id,
                 doctorId: data.doctorId,
                 notes: data.notes,
-                status: data.status,
-                scheduledAt: data.scheduledAt,
-
-                services: {
-                    create: data.services.map((service) => ({
-                        service: {
-                            connect: {
-                                id: service.serviceId,
-                            },
-                        },
-                        quantity: service.quantity,
-                        appliedPrice: service.appliedPrice,
-                        notes: service.notes,
-                    })),
-                },
+                status: "SCHEDULED",
+                scheduledAt:
+                    data.mode === "scheduled" ? data.scheduledAt : new Date(),
+                services: data.services.length
+                    ? {
+                          create: data.services.map((line) => ({
+                              serviceId: line.serviceId,
+                              quantity: line.quantity,
+                              appliedPrice: line.appliedPrice,
+                              notes: line.notes,
+                          })),
+                      }
+                    : undefined,
             },
 
             include: {
                 patient: true,
-                services: {
-                    include: {
-                        service: true,
-                    },
-                },
+                doctor: true,
+                services: { include: { service: true } }, // TODO
             },
         });
+
+        if (
+            data.mode === "now" &&
+            data.recordPayment &&
+            data.paymentAmount !== undefined
+        ) {
+            await tx.payment.create({
+                data: {
+                    sessionId: created.id,
+                    amount: data.paymentAmount,
+                    status: data.paymentStatus ?? "PAID",
+                },
+            });
+        }
+
+        return created;
     });
+
+    return session;
 }
