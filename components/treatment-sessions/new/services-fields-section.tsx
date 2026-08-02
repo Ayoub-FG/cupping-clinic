@@ -88,13 +88,20 @@ export function ServicesFieldsSection({
                                             className="w-full"
                                             aria-invalid={fieldState.invalid}
                                         >
-                                            <SelectValue placeholder="اختر خدمة" />
+                                            <SelectValue placeholder="اختر خدمة">
+                                                {(value: string) =>
+                                                    services.find(
+                                                        (s) => s.id === value,
+                                                    )?.name ?? "اختر خدمة"
+                                                }
+                                            </SelectValue>
                                         </SelectTrigger>
                                         <SelectContent>
                                             {services.map((service) => (
                                                 <SelectItem
                                                     key={service.id}
                                                     value={service.id}
+                                                    label={service.name}
                                                 >
                                                     {service.name}
                                                 </SelectItem>

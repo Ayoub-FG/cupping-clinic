@@ -222,7 +222,15 @@ export function PatientFieldsSection({ control }: PatientFieldsSectionProps) {
                                         className="w-full"
                                         aria-invalid={fieldState.invalid}
                                     >
-                                        <SelectValue placeholder="اختر" />
+                                        <SelectValue placeholder="اختر">
+                                            {(value: string) =>
+                                                value
+                                                    ? value === "MALE"
+                                                        ? "ذكر"
+                                                        : "أنثى"
+                                                    : "اختر"
+                                            }
+                                        </SelectValue>
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="MALE">

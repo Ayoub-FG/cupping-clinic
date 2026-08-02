@@ -221,7 +221,20 @@ export function SessionFieldsSection({
                                     className="w-full"
                                     aria-invalid={fieldState.invalid}
                                 >
-                                    <SelectValue placeholder="اختر الطبيب" />
+                                    <SelectValue placeholder="اختر الطبيب">
+                                        {(value: string) => {
+                                            const doctor = doctors.find(
+                                                (d) => d.id === value,
+                                            );
+                                            if (doctor)
+                                                return (
+                                                    doctor.firstName +
+                                                    " " +
+                                                    doctor.lastName
+                                                );
+                                            else return "اختر الطبيب";
+                                        }}
+                                    </SelectValue>
                                 </SelectTrigger>
                                 <SelectContent>
                                     {doctors.map((doctor) => (
