@@ -76,9 +76,7 @@ export function getColumns({
                                 className="whitespace-nowrap"
                             >
                                 {s.service.name}
-                                {s.quantity > 1
-                                    ? ` ×${s.quantity}`
-                                    : ""}
+                                {s.quantity > 1 ? ` ×${s.quantity}` : ""}
                             </Badge>
                         ))}
                     </div>,
@@ -115,7 +113,9 @@ export function getColumns({
                 const scheduledAt = row.original.scheduledAt;
 
                 if (!scheduledAt) {
-                    return <span className="whitespace-nowrap text-sm">/</span>;
+                    return centered(
+                        <span className="whitespace-nowrap text-sm">/</span>,
+                    );
                 }
 
                 const { gregorian, hijri } = getArabicDates(scheduledAt);
