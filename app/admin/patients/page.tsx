@@ -15,7 +15,7 @@ import { PatientsTable } from "@/components/patients/table/patients-table";
 type PatientsPageProps = {
     searchParams: Promise<{
         search?: string;
-        gender?: Gender;
+        gender?: string;
         page?: string;
     }>;
 };
@@ -60,7 +60,11 @@ export default async function PatientsPage({
     const result = await getData({
         clinicId: user.clinicId!,
         search: params.search,
-        gender: params.gender,
+        gender: params.gender
+            ? params.gender.toLowerCase() === "male"
+                ? Gender.MALE
+                : Gender.FEMALE
+            : undefined,
         page,
     });
 

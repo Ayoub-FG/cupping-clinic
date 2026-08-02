@@ -151,7 +151,13 @@ export function DatatableToolbar({
                             }
                         >
                             <SelectTrigger className={filter.width ?? "w-32"}>
-                                <SelectValue placeholder={filter.placeholder} />
+                                <SelectValue placeholder={filter.placeholder}>
+                                    {(value: string) =>
+                                        filter.options.find(
+                                            (option) => option.value === value,
+                                        )?.label ?? filter.placeholder
+                                    }
+                                </SelectValue>
                             </SelectTrigger>
                             <SelectContent>
                                 {filter.options.map((option) => (
@@ -177,7 +183,13 @@ export function DatatableToolbar({
                 >
                     <SelectTrigger className="w-40">
                         <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
-                        <SelectValue placeholder="الترتيب" />
+                        <SelectValue placeholder="الترتيب">
+                            {(value: string) =>
+                                sortOptions.find(
+                                    (option) => option.value === value,
+                                )?.label ?? "الترتيب"
+                            }
+                        </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                         {sortOptions.map((option) => (
