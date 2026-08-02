@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { type CreateSessionInput } from "@/lib/validations/session";
+import { TreatmentSessionStatus } from "@prisma/client";
 
 interface CreateTreatmentSessionParams {
     clinicId: string;
@@ -42,9 +43,12 @@ export async function createTreatmentSession({
                 patientId: patient.id,
                 doctorId: data.doctorId,
                 notes: data.notes,
-                status: "SCHEDULED",
+                status:
+                    data.mode === "scheduled"
+                        ? TreatmentSessionStatus.SCHEDULED
+                        : TreatmentSessionStatus.COMPLETED,
                 scheduledAt:
-                    data.mode === "scheduled" ? data.scheduledAt : new Date(),
+                    data.mode === "scheduled" ? data.scheduledAt : undefined,
                 services: data.services.length
                     ? {
                           create: data.services.map((line) => ({
