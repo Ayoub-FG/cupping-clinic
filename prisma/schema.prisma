@@ -65,6 +65,7 @@ model Service {
   clinicId                 String                    @db.Uuid
   name                     String
   price                    Decimal                   @db.Decimal(10, 2)
+  isArchived               Boolean                   @default(false)
   createdAt                DateTime                  @default(now())
   updatedAt                DateTime                  @updatedAt
   clinic                   Clinic                    @relation(fields: [clinicId], references: [id])
@@ -94,6 +95,7 @@ model TreatmentSessionService {
   serviceId        String           @db.Uuid
   quantity         Int              @default(1)
   appliedPrice     Decimal          @db.Decimal(10, 2)
+  serviceName      String
   notes            String?
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
