@@ -46,10 +46,22 @@ function sessionsCountQuery(clinicId: string, start: Date, end: Date) {
     return prisma.treatmentSession.count({
         where: {
             clinicId,
-            scheduledAt: {
-                gte: start,
-                lt: end,
-            },
+            OR: [
+                {
+                    scheduledAt: {
+                        gte: start,
+                        lt: end,
+                    },
+                },
+
+                {
+                    scheduledAt: null,
+                    createdAt: {
+                        gte: start,
+                        lt: end,
+                    },
+                },
+            ],
         },
     });
 }
