@@ -16,7 +16,7 @@ export default async function AuthPage({
         headers: await headers(),
     });
     if (session) {
-        redirect("/admin/dashboard");
+        redirect("/dashboard");
     }
 
     const { path } = await params;

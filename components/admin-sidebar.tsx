@@ -40,12 +40,12 @@ import { authClient } from "@/lib/auth/auth-client";
 import { CurrentUser } from "@/lib/types/user";
 
 const menuItems = [
-    { title: "لوحة التحكم", url: "/admin/dashboard", icon: LayoutDashboard },
-    { title: "المرضى", url: "/admin/patients", icon: Users },
-    { title: "الحصص", url: "/admin/sessions", icon: CalendarCheck2 },
-    { title: "الخدمات", url: "/admin/services", icon: HandHeart },
-    { title: "المدفوعات", url: "/admin/payments", icon: DollarSign },
-    { title: "الإعدادات", url: "/admin/settings/account", icon: Settings2 },
+    { title: "لوحة التحكم", url: "/dashboard", icon: LayoutDashboard },
+    { title: "المرضى", url: "/patients", icon: Users },
+    { title: "الحصص", url: "/sessions", icon: CalendarCheck2 },
+    { title: "الخدمات", url: "/services", icon: HandHeart },
+    { title: "المدفوعات", url: "/payments", icon: DollarSign },
+    { title: "الإعدادات", url: "/settings/account", icon: Settings2 },
 ];
 
 interface AppSidebarProps {
@@ -102,8 +102,8 @@ export default function AppSidebar({ user }: AppSidebarProps) {
                             {menuItems.map((item) => {
                                 const isActive =
                                     pathname === item.url ||
-                                    (pathname.startsWith("/admin/settings") &&
-                                        item.url.startsWith("/admin/settings"));
+                                    (pathname.startsWith("/settings") &&
+                                        item.url.startsWith("/settings"));
                                 return (
                                     <SidebarMenuItem key={item.title}>
                                         <SidebarMenuButton

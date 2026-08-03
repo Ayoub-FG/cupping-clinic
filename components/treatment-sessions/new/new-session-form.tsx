@@ -78,7 +78,7 @@ export function NewSessionForm({ doctors, services }: NewSessionFormProps) {
                     ? "تم حجز الموعد بنجاح"
                     : "تم إنشاء الجلسة بنجاح",
             );
-            router.push("/admin/sessions");
+            router.push("/sessions");
             router.refresh();
         });
     };

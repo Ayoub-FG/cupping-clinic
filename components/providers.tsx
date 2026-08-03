@@ -114,9 +114,9 @@ export function Providers({ children }: { children: ReactNode }) {
                 }}
 
                 authClient={authClient}
-                redirectTo="/admin/settings/account"
+                redirectTo="/settings/account"
                 basePaths={{
-                    settings: "/admin/settings",
+                    settings: "/settings",
                 }}
                 socialProviders={["google", "github"]}
                 navigate={({ to, replace }) =>
