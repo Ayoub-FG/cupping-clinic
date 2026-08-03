@@ -79,7 +79,7 @@ export function TrendBadge({ change }: { change: number }) {
                     strokeLinejoin="round"
                 />
             </svg>
-            {Math.abs(change) * 100}%
+            {(Math.abs(change) * 100).toFixed(2)}%
         </span>
     );
 }
