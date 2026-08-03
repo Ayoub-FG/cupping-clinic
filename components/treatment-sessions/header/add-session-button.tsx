@@ -1,11 +1,14 @@
-import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
+import Link from "next/link";
 
 export function AddSessionButton() {
     return (
-        <Button className="text-background bg-primary p-4 rounded-md">
+        <Link
+            href="/admin/sessions/new"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 text-background hover:opacity-90"
+        >
             <Plus className="h-6 w-6" />
             <span>إضافة جلسة</span>
-        </Button>
+        </Link>
     );
 }
