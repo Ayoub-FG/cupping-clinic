@@ -7,7 +7,8 @@
         "build": "prisma generate && next build",
         "start": "next start",
         "postinstall": "prisma generate",
-        "lint": "eslint"
+        "lint": "eslint",
+        "register:clinic": "tsx scripts/register-clinic.ts"
     },
     "dependencies": {
         "@base-ui/react": "^1.6.0",
@@ -48,6 +49,7 @@
         "eslint": "^9",
         "eslint-config-next": "16.2.10",
         "tailwindcss": "^4",
+        "tsx": "^4.23.5",
         "typescript": "^5"
     },
     "overrides": {
