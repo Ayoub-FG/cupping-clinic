@@ -170,7 +170,8 @@ model User {
   sessions Session[]
   accounts Account[]
 
-  role UserRole?
+  role     UserRole?
+  isActive Boolean   @default(false)
 
   clinicId String? @db.Uuid
   clinic   Clinic? @relation(fields: [clinicId], references: [id], onDelete: Cascade)
