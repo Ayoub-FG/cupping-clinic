@@ -5,6 +5,7 @@ const serviceLineSchema = z.object({
     serviceId: z.uuid("اختر خدمة"),
     quantity: z.coerce.number().int().min(1, "الكمية يجب أن تكون 1 على الأقل"),
     appliedPrice: z.coerce.number().min(0, "السعر غير صالح"),
+    serviceName: z.string("اسم الخدمة إجباري"),
     notes: z.string().optional(),
 });
 

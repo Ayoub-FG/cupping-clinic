@@ -26,6 +26,7 @@ export const createTreatmentSessionSchema = z.object({
                 quantity: z.number().int().positive().default(1),
                 appliedPrice: z.number().int().nonnegative().default(0),
                 notes: z.string().optional(),
+                serviceName: z.string(),
             }),
         )
         .min(1, "يجب اختيار خدمة واحدة على الأقل أثناء الجلسة"),

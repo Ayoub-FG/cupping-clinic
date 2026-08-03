@@ -60,6 +60,7 @@ export async function createTreatmentSession({
                         quantity: service.quantity,
                         appliedPrice: service.appliedPrice,
                         notes: service.notes,
+                        serviceName: service.serviceName,
                     })),
                 },
             },

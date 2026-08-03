@@ -56,6 +56,7 @@ export async function createTreatmentSession({
                               quantity: line.quantity,
                               appliedPrice: line.appliedPrice,
                               notes: line.notes,
+                              serviceName: line.serviceName,
                           })),
                       }
                     : undefined,

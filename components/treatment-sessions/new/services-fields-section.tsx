@@ -80,6 +80,10 @@ export function ServicesFieldsSection({
                                                     `services.${index}.appliedPrice`,
                                                     service.price,
                                                 );
+                                                setValue(
+                                                    `services.${index}.serviceName`,
+                                                    service.name,
+                                                );
                                             }
                                         }}
                                     >
@@ -200,6 +204,7 @@ export function ServicesFieldsSection({
                             quantity: 1,
                             appliedPrice: 0,
                             notes: undefined,
+                            serviceName: "",
                         })
                     }
                 >
