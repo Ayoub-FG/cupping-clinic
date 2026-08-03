@@ -14,6 +14,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
+import { Skeleton } from "../skeleton";
 
 interface DataTableProps<TData, TValue> {
     columns: ColumnDef<TData, TValue>[];
@@ -88,6 +89,46 @@ export function DataTable<TData, TValue>({
                             </TableCell>
                         </TableRow>
                     )}
+                </TableBody>
+            </Table>
+        </div>
+    );
+}
+
+interface DataTableSkeletonProps {
+    rows?: number;
+    columns?: number;
+}
+
+export function DataTableSkeleton({
+    rows = 5,
+    columns = 5,
+}: DataTableSkeletonProps) {
+    return (
+        <div className="overflow-x-auto rounded-md border">
+            <Table>
+                <TableHeader>
+                    <TableRow>
+                        {Array.from({ length: columns }).map((_, index) => (
+                            <TableHead key={index}>
+                                <Skeleton className="h-4 w-20" />
+                            </TableHead>
+                        ))}
+                    </TableRow>
+                </TableHeader>
+
+                <TableBody>
+                    {Array.from({ length: rows }).map((_, rowIndex) => (
+                        <TableRow key={rowIndex}>
+                            {Array.from({ length: columns }).map(
+                                (_, colIndex) => (
+                                    <TableCell key={colIndex}>
+                                        <Skeleton className="h-4 w-full max-w-35" />
+                                    </TableCell>
+                                ),
+                            )}
+                        </TableRow>
+                    ))}
                 </TableBody>
             </Table>
         </div>
