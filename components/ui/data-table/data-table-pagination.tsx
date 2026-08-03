@@ -53,7 +53,7 @@ function getPageRange(current: number, total: number): (number | "ellipsis")[] {
 }
 
 export function DataTablePagination({ pagination }: DataTablePaginationProps) {
-    const { page, totalPages } = pagination;
+    const { page, totalPages, totalItems } = pagination;
     const pathname = usePathname();
     const searchParams = useSearchParams();
 
@@ -114,6 +114,12 @@ export function DataTablePagination({ pagination }: DataTablePaginationProps) {
                                 : undefined
                         }
                     />
+                </PaginationItem>
+
+                <PaginationItem>
+                    <span className="px-3 text-sm font-medium text-muted-foreground">
+                        إجمالي النتائج: {totalItems}
+                    </span>
                 </PaginationItem>
             </PaginationContent>
         </Pagination>
