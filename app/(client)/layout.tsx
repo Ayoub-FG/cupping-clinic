@@ -1,6 +1,7 @@
 import AdminSidebar from "@/components/admin-sidebar";
 import { DashboardProvider } from "@/components/providers/dashboard-provider";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { requireAuthorizedUser } from "@/lib/auth/authorization";
 import { getCurrentUser } from "@/lib/auth/user";
 import { getArabicDates } from "@/lib/date";
 import { ReactNode } from "react";
@@ -10,7 +11,8 @@ export default async function AdminLayout({
 }: {
     children: ReactNode;
 }) {
-    const user = await getCurrentUser();
+    // const user = await getCurrentUser();
+    const user = await requireAuthorizedUser();
     const { gregorian, hijri } = getArabicDates();
 
     return (
