@@ -48,7 +48,7 @@ interface EditPatientFormDialogProps {
 }
 
 export function EditPatientFormDialog({
-    children,
+    // children,
     onOpenChange,
     open,
     patient,
@@ -56,10 +56,13 @@ export function EditPatientFormDialog({
     const form = useForm<UpdatePatientInput>({
         resolver: zodResolver(updatePatientSchema),
         defaultValues: {
-            // name: "",
-            // price: 0,
-
-            ...patient,
+            firstName: patient.firstName,
+            lastName: patient.lastName,
+            phone: patient.phone,
+            email: patient.email ?? undefined,
+            address: patient.address ?? undefined,
+            dateOfBirth: patient.dateOfBirth ?? undefined,
+            gender: patient.gender ?? undefined,
         },
     });
 
@@ -98,7 +101,13 @@ export function EditPatientFormDialog({
     useEffect(() => {
         if (patient) {
             form.reset({
-                ...patient,
+                firstName: patient.firstName,
+                lastName: patient.lastName,
+                phone: patient.phone,
+                email: patient.email ?? undefined,
+                address: patient.address ?? undefined,
+                dateOfBirth: patient.dateOfBirth ?? undefined,
+                gender: patient.gender ?? undefined,
             });
         }
     }, [patient, form]);

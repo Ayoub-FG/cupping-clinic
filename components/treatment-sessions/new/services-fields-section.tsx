@@ -8,7 +8,7 @@ import {
     type UseFormWatch,
 } from "react-hook-form";
 import { Plus, Trash2 } from "lucide-react";
-import type { CreateSessionInput } from "@/lib/validations/session";
+import type { CreateSessionFormInput } from "@/lib/validations/session";
 import { Section } from "@/components/section";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -22,11 +22,11 @@ import {
 } from "@/components/ui/select";
 
 interface ServicesFieldsSectionProps {
-    control: Control<CreateSessionInput>;
+    control: Control<CreateSessionFormInput>;
     services: { id: string; name: string; price: number }[];
-    fieldArray: UseFieldArrayReturn<CreateSessionInput, "services">;
-    setValue: UseFormSetValue<CreateSessionInput>;
-    watch: UseFormWatch<CreateSessionInput>;
+    fieldArray: UseFieldArrayReturn<CreateSessionFormInput, "services">;
+    setValue: UseFormSetValue<CreateSessionFormInput>;
+    watch: UseFormWatch<CreateSessionFormInput>;
 }
 
 export function ServicesFieldsSection({
@@ -39,7 +39,7 @@ export function ServicesFieldsSection({
     const { fields, append, remove } = fieldArray;
     const lines = watch("services");
 
-    const total = lines.reduce(
+    const total = lines?.reduce(
         (sum, line) =>
             sum +
             (Number(line.quantity) || 0) * (Number(line.appliedPrice) || 0),
@@ -127,6 +127,12 @@ export function ServicesFieldsSection({
                                     </FieldLabel>
                                     <Input
                                         {...qtyField}
+                                        value={
+                                            qtyField.value === null
+                                                ? "1"
+                                                : String(qtyField.value)
+                                        }
+
                                         id={qtyField.name}
                                         type="number"
                                         min={1}
@@ -151,6 +157,11 @@ export function ServicesFieldsSection({
                                     </FieldLabel>
                                     <Input
                                         {...priceField}
+                                        value={
+                                            priceField.value === null
+                                                ? "0"
+                                                : String(priceField.value)
+                                        }
                                         id={priceField.name}
                                         type="number"
                                         min={0}
@@ -198,7 +209,7 @@ export function ServicesFieldsSection({
 
                 {fields.length > 0 && (
                     <div className="flex justify-end border-t pt-3 text-sm font-medium">
-                        الإجمالي: {total.toFixed(2)} د.ج
+                        الإجمالي: {(total ?? 0).toFixed(2)} د.ج
                     </div>
                 )}
             </div>

@@ -6,7 +6,7 @@ import {
     type UseFormSetValue,
     type UseFormWatch,
 } from "react-hook-form";
-import type { CreateSessionInput } from "@/lib/validations/session";
+import type { CreateSessionFormInput } from "@/lib/validations/session";
 import { Section } from "@/components/section";
 import {
     Field,
@@ -26,9 +26,9 @@ import {
 } from "@/components/ui/select";
 
 interface PaymentFieldsSectionProps {
-    control: Control<CreateSessionInput>;
-    watch: UseFormWatch<CreateSessionInput>;
-    setValue: UseFormSetValue<CreateSessionInput>;
+    control: Control<CreateSessionFormInput>;
+    watch: UseFormWatch<CreateSessionFormInput>;
+    setValue: UseFormSetValue<CreateSessionFormInput>;
 }
 
 export function PaymentFieldsSection({
@@ -45,7 +45,7 @@ export function PaymentFieldsSection({
         return null;
     }
 
-    const servicesTotal = services.reduce(
+    const servicesTotal = services?.reduce(
         (sum, line) =>
             sum +
             (Number(line.quantity) || 0) * (Number(line.appliedPrice) || 0),
@@ -82,7 +82,11 @@ export function PaymentFieldsSection({
                                     <div className="flex gap-2">
                                         <Input
                                             {...field}
-                                            value={field.value ?? ""}
+                                            value={
+                                                field.value == null
+                                                    ? ""
+                                                    : String(field.value)
+                                            }
                                             id={field.name}
                                             type="number"
                                             min={0}

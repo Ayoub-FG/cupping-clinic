@@ -3,7 +3,7 @@
 import { Controller, type Control } from "react-hook-form";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
-import type { CreateSessionInput } from "@/lib/validations/session";
+import type { CreateSessionFormInput, CreateSessionInput } from "@/lib/validations/session";
 import { Section } from "@/components/section";
 import {
     Field,
@@ -29,7 +29,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 
 interface PatientFieldsSectionProps {
-    control: Control<CreateSessionInput>;
+    control: Control<CreateSessionFormInput>;
 }
 
 export function PatientFieldsSection({ control }: PatientFieldsSectionProps) {

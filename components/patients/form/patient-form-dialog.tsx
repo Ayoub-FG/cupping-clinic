@@ -42,7 +42,8 @@ import {
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 
-type PatientFormValues = CreatePatientInput;
+// type PatientFormValues = CreatePatientInput;
+type PatientFormValues = CreatePatientInput | UpdatePatientInput;
 
 interface PatientFormDialogProps {
     mode: "create" | "update";

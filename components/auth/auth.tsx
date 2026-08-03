@@ -97,7 +97,7 @@ export function Auth({
   //    including over built-in views. Resolves the view key from `view`,
   //    then `authView` (built-in path match), then plugin-introduced paths
   //    (e.g. `magicLink` → `/auth/magic-link`).
-  for (const plugin of plugins) {
+  for (const plugin of plugins as any[]) {
     const pluginAuthPaths = plugin.viewPaths?.auth
 
     const pluginView =
@@ -125,9 +125,9 @@ export function Auth({
   //    (password auth is off). Used by `magicLinkPlugin` to render the
   //    magic-link form as the primary passwordless sign-in surface.
   if (authView === "signIn" && !emailAndPassword?.enabled) {
-    const Fallback = plugins.find(
-      (plugin) => plugin.fallbackViews?.auth?.signIn
-    )?.fallbackViews?.auth?.signIn
+    const Fallback = (plugins as any[]).find(
+        (plugin) => plugin.fallbackViews?.auth?.signIn,
+    )?.fallbackViews?.auth?.signIn;
 
     if (Fallback) {
       return (

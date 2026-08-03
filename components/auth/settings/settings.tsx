@@ -97,9 +97,9 @@ export function Settings({ className, view, path, hideNav }: SettingsProps) {
                       {localization.settings.security}
                   </TabsTrigger>
 
-                  {plugins.flatMap(
+                  {(plugins as any[]).flatMap(
                       (plugin) =>
-                          plugin.settingsTabs?.map((settingsTab, index) => (
+                          plugin.settingsTabs?.map((settingsTab: any, index: number) => (
                               <TabsTrigger
                                   key={`${plugin.id}-${index.toString()}`}
                                   value={settingsTab.view}
@@ -125,8 +125,8 @@ export function Settings({ className, view, path, hideNav }: SettingsProps) {
               <SecuritySettings />
           </TabsContent>
 
-          {plugins.flatMap((plugin) =>
-              plugin.settingsTabs?.map((settingsTab, index) => (
+          {(plugins as any[]).flatMap((plugin) =>
+              plugin.settingsTabs?.map((settingsTab: any, index: number) => (
                   <TabsContent
                       key={`${plugin.id}-${index.toString()}`}
                       value={settingsTab.view}

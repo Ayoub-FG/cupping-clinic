@@ -16,6 +16,7 @@ import { PatientFieldsSection } from "./patient-fields-section";
 import { SessionFieldsSection } from "./session-fields-section";
 import { ServicesFieldsSection } from "./services-fields-section";
 import { PaymentFieldsSection } from "./payment-fields-section";
+import z from "zod";
 
 interface NewSessionFormProps {
     doctors: { id: string; firstName: string; lastName: string }[];
@@ -46,7 +47,11 @@ export function NewSessionForm({ doctors, services }: NewSessionFormProps) {
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
 
-    const form = useForm<CreateSessionInput>({
+    const form = useForm<
+        z.input<typeof createSessionSchema>,
+        any,
+        CreateSessionInput
+    >({
         resolver: zodResolver(createSessionSchema),
         defaultValues,
     });

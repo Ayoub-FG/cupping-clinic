@@ -27,9 +27,9 @@ export function SecuritySettings({ className }: SecuritySettingsProps) {
       {emailAndPassword?.enabled && <ChangePassword />}
       {!!socialProviders?.length && <LinkedAccounts />}
       <ActiveSessions />
-      {plugins.flatMap(
+      {(plugins as any[]).flatMap(
         (plugin) =>
-          plugin.securityCards?.map((Card, index) => (
+          plugin.securityCards?.map((Card: any, index: number) => (
             <Card key={`${plugin.id}-${index.toString()}`} />
           )) ?? []
       )}

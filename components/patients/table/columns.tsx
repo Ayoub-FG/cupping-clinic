@@ -6,7 +6,7 @@ import { Eye, Pencil, Trash2 } from "lucide-react";
 import { UpdatePatientTrigger } from "../update-patient-trigger";
 import { PatientDto } from "@/lib/dtos/patient";
 
-export type PatientRow = Partial<PatientDto> & {
+export type PatientRow = PatientDto & {
     sessionsCount: number;
 };
 
@@ -25,7 +25,7 @@ const centered = (content: React.ReactNode) => (
 
 export function getColumns({
     onView,
-    onEdit,
+    // onEdit,
     onDelete,
 }: GetColumnsProps = {}): ColumnDef<PatientRow>[] {
     return [
@@ -72,6 +72,16 @@ export function getColumns({
             header: () => centered("إجراءات"),
             cell: ({ row }) => {
                 const patient = row.original;
+                const updateInput = {
+                    id: patient.id,
+                    firstName: patient.firstName,
+                    lastName: patient.lastName,
+                    email: patient.email ?? undefined,
+                    phone: patient.phone,
+                    address: patient.address ?? undefined,
+                    dateOfBirth: patient.dateOfBirth ?? undefined,
+                    gender: patient.gender,
+                };
 
                 return centered(
                     <div className="flex items-center justify-center gap-1">
@@ -85,7 +95,7 @@ export function getColumns({
                             <Eye className="h-4 w-4" />
                         </Button>
 
-                        <UpdatePatientTrigger patient={row.original}>
+                        <UpdatePatientTrigger patient={updateInput}>
                             {(onClick) => (
                                 <Button
                                     variant="ghost"

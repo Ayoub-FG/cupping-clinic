@@ -1,3 +1,4 @@
+import { Gender } from "@prisma/client";
 import { z } from "zod";
 
 export const createPatientSchema = z.object({
@@ -22,7 +23,7 @@ export const createPatientSchema = z.object({
     email: z.email().optional(),
     address: z.string().trim().max(255).optional(),
     dateOfBirth: z.date().optional(),
-    gender: z.enum(["MALE", "FEMALE"]).optional(),
+    gender: z.enum(Gender).optional(),
 });
 
 export const updatePatientSchema = createPatientSchema.partial();

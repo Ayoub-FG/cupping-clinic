@@ -79,7 +79,7 @@ function SetPassword({ className }: { className?: string }) {
     }
   )
 
-  const Captcha = plugins.find(
+  const Captcha = (plugins as any[]).find(
     (plugin) => plugin.captchaComponent
   )?.captchaComponent
 

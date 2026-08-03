@@ -31,18 +31,18 @@ export function AccountSettings({
   const hasMagicLink = plugins.some((plugin) => plugin.id === "magicLink")
 
   return (
-    <div
-      className={cn("flex w-full flex-col gap-4 md:gap-6", className)}
-      {...props}
-    >
-      <UserProfile />
-      {(emailAndPassword?.enabled || hasMagicLink) && <ChangeEmail />}
-      {plugins.flatMap(
-        (plugin) =>
-          plugin.accountCards?.map((Card, index) => (
-            <Card key={`${plugin.id}-${index.toString()}`} />
-          )) ?? []
-      )}
-    </div>
-  )
+      <div
+          className={cn("flex w-full flex-col gap-4 md:gap-6", className)}
+          {...props}
+      >
+          <UserProfile />
+          {(emailAndPassword?.enabled || hasMagicLink) && <ChangeEmail />}
+          {(plugins as any[]).flatMap(
+              (plugin) =>
+                  plugin.accountCards?.map((Card: any, index: number) => (
+                      <Card key={`${plugin.id}-${index.toString()}`} />
+                  )) ?? [],
+          )}
+      </div>
+  );
 }

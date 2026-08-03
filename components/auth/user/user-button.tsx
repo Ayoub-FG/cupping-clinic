@@ -203,8 +203,8 @@ export function UserButton({
               </DropdownMenuItem>
             )}
 
-            {plugins.flatMap((plugin) =>
-              plugin.userMenuItems?.map((Item, index) => (
+            {(plugins as any[]).flatMap((plugin) =>
+              plugin.userMenuItems?.map((Item: any, index: number) => (
                 <Item key={`${plugin.id}-${index.toString()}`} />
               ))
             )}
@@ -251,8 +251,8 @@ export function UserButton({
               {localization.auth.signUp}
             </DropdownMenuItem>
 
-            {plugins.flatMap((plugin) =>
-              plugin.userMenuItems?.map((Item, index) => (
+            {(plugins as any[]).flatMap((plugin) =>
+              plugin.userMenuItems?.map((Item: any, index: number) => (
                 <Item key={`${plugin.id}-${index.toString()}`} />
               ))
             )}

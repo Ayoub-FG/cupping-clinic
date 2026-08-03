@@ -47,3 +47,5 @@ export const createSessionSchema = z
     });
 
 export type CreateSessionInput = z.infer<typeof createSessionSchema>;
+
+export type CreateSessionFormInput = z.input<typeof createSessionSchema>;

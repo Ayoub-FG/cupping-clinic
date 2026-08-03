@@ -104,7 +104,7 @@ export function SignUp({
   })
   const isPending = signInMutating + signUpMutating > 0
 
-  const Captcha = plugins.find(
+  const Captcha = (plugins as any[]).find(
     (plugin) => plugin.captchaComponent
   )?.captchaComponent
 
@@ -451,8 +451,8 @@ export function SignUp({
                     {localization.auth.signUp}
                   </Button>
 
-                  {plugins.flatMap((plugin) =>
-                    (plugin.authButtons ?? []).map((AuthButton, index) => (
+                  {(plugins as any[]).flatMap((plugin) =>
+                    (plugin.authButtons ?? []).map((AuthButton: any, index: number) => (
                       <AuthButton
                         key={`${plugin.id}-${index.toString()}`}
                         view="signUp"
