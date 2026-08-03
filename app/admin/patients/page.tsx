@@ -4,11 +4,11 @@ import { Section } from "@/components/section";
 import { StatsSectionSkeleton } from "@/components/stats-section";
 import { AdminTopbar } from "@/components/admin-topbar";
 import { getCurrentUser } from "@/lib/auth/user";
-import { Gender } from "@prisma/client";
 import { Suspense } from "react";
 import { StatsSectionServer } from "@/components/stats-section-server";
 import { PatientsTableServer } from "@/components/patients/table/patients-table-server";
 import { PatientsTableSkeleton } from "@/components/patients/table/patients-table";
+import { Gender } from "@/lib/types/gender";
 
 type PatientsPageProps = {
     searchParams: Promise<{

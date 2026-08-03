@@ -1,5 +1,6 @@
-import { PaymentStatus, TreatmentSessionStatus } from "@prisma/client";
 import z from "zod";
+import { TreatmentSessionStatus } from "../types/treatment-session-status";
+import { PaymentStatus } from "../types/payment-status";
 
 export const createTreatmentSessionSchema = z.object({
     patient: z.object({
@@ -24,7 +25,7 @@ export const createTreatmentSessionSchema = z.object({
                 serviceId: z.uuid(),
                 quantity: z.number().int().positive().default(1),
                 appliedPrice: z.number().int().nonnegative().default(0),
-                notes: z.string().optional()
+                notes: z.string().optional(),
             }),
         )
         .min(1, "يجب اختيار خدمة واحدة على الأقل أثناء الجلسة"),

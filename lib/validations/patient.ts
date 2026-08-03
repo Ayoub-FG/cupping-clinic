@@ -1,5 +1,5 @@
-import { Gender } from "@prisma/client";
 import { z } from "zod";
+import { Gender } from "../types/gender";
 
 export const createPatientSchema = z.object({
     firstName: z
