@@ -16,6 +16,7 @@ model Clinic {
   services          Service[]
   treatmentSessions TreatmentSession[]
   users             User[]
+  subscription      Subscription?
 }
 
 model Doctor {
@@ -83,7 +84,7 @@ model TreatmentSession {
   createdAt   DateTime                  @default(now())
   endedAt     DateTime?
   updatedAt   DateTime                  @updatedAt
-  payment     Payment?
+  payment     Payment[]
   clinic      Clinic                    @relation(fields: [clinicId], references: [id])
   doctor      Doctor?                   @relation(fields: [doctorId], references: [id])
   patient     Patient                   @relation(fields: [patientId], references: [id])
@@ -99,7 +100,7 @@ model TreatmentSessionService {
   notes            String?
   createdAt        DateTime         @default(now())
   updatedAt        DateTime         @updatedAt
-  service          Service          @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  service          Service          @relation(fields: [serviceId], references: [id])
   treatmentSession TreatmentSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
 
   @@id([sessionId, serviceId])
@@ -122,6 +123,37 @@ enum PaymentStatus {
 enum TreatmentSessionStatus {
   SCHEDULED
   COMPLETED
+  CANCELLED
+}
+
+// Subscription
+model Subscription {
+  id String @id @default(uuid()) @db.Uuid
+
+  clinicId String @unique @db.Uuid
+  clinic   Clinic @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+
+  plan     SubscriptionPlan   @default(TRIAL)
+  status   SubscriptionStatus @default(TRIAL)
+  startsAt DateTime           @default(now())
+  endsAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum SubscriptionPlan {
+  TRIAL
+  BASIC
+  PRO
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  TRIAL
+  ACTIVE
+  EXPIRED
+  SUSPENDED
   CANCELLED
 }
 
