@@ -1,6 +1,7 @@
 import React from "react";
 import { Card, CardContent } from "../ui/card";
 import { LucideIcon } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface StatisticCardProps {
     title: string;
@@ -46,6 +47,30 @@ export default function StatsCard({
 
                     {/* Trend */}
                     <TrendBadge change={trend || 0} />
+                </div>
+            </CardContent>
+        </Card>
+    );
+}
+
+export function StatsCardSkeleton() {
+    return (
+        <Card className="border-border shadow-sm">
+            <CardContent className="flex items-center justify-between gap-4 px-5 py-4">
+                <div className="flex flex-col gap-2">
+                    {/* Title */}
+                    <Skeleton className="h-4 w-24" />
+
+                    {/* Value */}
+                    <Skeleton className="h-8 w-28" />
+                </div>
+
+                <div className="flex flex-col items-end gap-4">
+                    {/* Icon */}
+                    <Skeleton className="h-11 w-11 rounded-xl" />
+
+                    {/* Trend badge */}
+                    <Skeleton className="h-6 w-16 rounded-full" />
                 </div>
             </CardContent>
         </Card>
