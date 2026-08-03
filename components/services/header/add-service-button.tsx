@@ -1,11 +1,11 @@
-import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
+import { CreateServiceFormDialog } from "../table/form/create-service-form-dialog";
 
 export function AddServiceButton() {
     return (
-        <Button className="text-background bg-primary p-4 rounded-md">
+        <CreateServiceFormDialog>
             <Plus className="h-6 w-6" />
             <span>إضافة خدمة</span>
-        </Button>
+        </CreateServiceFormDialog>
     );
 }
