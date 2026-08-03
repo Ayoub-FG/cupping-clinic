@@ -21,6 +21,10 @@ const pool = new Pool({
         rejectUnauthorized: true,
         ca,
     },
+
+    max: 3,
+    idleTimeoutMillis: 10_000,
+    connectionTimeoutMillis: 5_000,
 });
 
 const adapter = new PrismaPg(pool);
