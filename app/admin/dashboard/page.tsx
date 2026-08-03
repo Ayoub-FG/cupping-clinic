@@ -2,10 +2,12 @@ import { AdminTopbar } from "@/components/admin-topbar";
 import { QuickActionsGrid } from "@/components/dashboard/quick-actions-grid";
 import WelcomeCard from "@/components/dashboard/welcome-card";
 import { Section } from "@/components/section";
-import { StatsSection } from "@/components/stats-section";
+import { StatsSection, StatsSectionSkeleton } from "@/components/stats-section";
+import { StatsSectionServer } from "@/components/stats-section-server";
 import { getCurrentUser } from "@/lib/auth/user";
 import { getArabicDates } from "@/lib/date";
 import { getDashboardStats } from "@/services/dashboard/get-dashboard-stats";
+import { Suspense } from "react";
 
 export default async function DashboardPage() {
     const { gregorian, hijri } = getArabicDates();
@@ -15,7 +17,7 @@ export default async function DashboardPage() {
 
     if (!clinicId) return;
 
-    const stats = await getDashboardStats({ clinicId });
+    // const stats = await getDashboardStats({ clinicId });
 
     return (
         <div className="flex flex-col container space-y-8 w-full">
@@ -27,8 +29,16 @@ export default async function DashboardPage() {
                 gregorianDate={"الموافق لـ " + gregorian}
             />
 
-            <Section title="آخر الإحصائيات">
+            {/* <Section title="آخر الإحصائيات">
                 <StatsSection stats={stats} />
+            </Section> */}
+
+            {/* Stats */}
+            <Section title="آخر الإحصائيات">
+                {/* <StatsSection stats={stats} /> */}
+                <Suspense fallback={<StatsSectionSkeleton />}>
+                    <StatsSectionServer clinicId={clinicId} />
+                </Suspense>
             </Section>
 
             <Section title="إجراءات سريعة">

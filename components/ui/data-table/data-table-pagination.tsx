@@ -11,6 +11,7 @@ import {
     PaginationPrevious,
 } from "@/components/ui/pagination";
 import { PaginationMeta } from "@/lib/types/pagination";
+import { Skeleton } from "../skeleton";
 
 interface DataTablePaginationProps {
     pagination: PaginationMeta;
@@ -123,5 +124,20 @@ export function DataTablePagination({ pagination }: DataTablePaginationProps) {
                 </PaginationItem>
             </PaginationContent>
         </Pagination>
+    );
+}
+
+export function DataTablePaginationSkeleton() {
+    return (
+        <div className="flex items-center justify-between">
+            <Skeleton className="h-4 w-28" />
+
+            <div className="flex items-center gap-2">
+                <Skeleton className="h-9 w-20" />
+                <Skeleton className="h-9 w-24" />
+                <Skeleton className="h-9 w-9" />
+                <Skeleton className="h-9 w-9" />
+            </div>
+        </div>
     );
 }

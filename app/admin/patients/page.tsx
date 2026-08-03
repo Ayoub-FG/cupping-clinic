@@ -1,16 +1,14 @@
 import { PatientsHeader } from "@/components/patients/header/patients-header";
 import { FixedAddPatientButton } from "@/components/patients/fixed-add-patient-button";
 import { Section } from "@/components/section";
-import { StatsSection } from "@/components/stats-section";
+import { StatsSectionSkeleton } from "@/components/stats-section";
 import { AdminTopbar } from "@/components/admin-topbar";
-import { getPatients } from "@/services/patients/get-patients";
 import { getCurrentUser } from "@/lib/auth/user";
-import { Gender, Prisma } from "@prisma/client";
-import { getDashboardStats } from "@/services/dashboard/get-dashboard-stats";
-import { PaginatedResult } from "@/lib/types/pagination";
-import { PatientDto } from "@/lib/dtos/patient";
-import { toPatientDto } from "@/lib/dtos/mappers/patient";
-import { PatientsTable } from "@/components/patients/table/patients-table";
+import { Gender } from "@prisma/client";
+import { Suspense } from "react";
+import { StatsSectionServer } from "@/components/stats-section-server";
+import { PatientsTableServer } from "@/components/patients/table/patients-table-server";
+import { PatientsTableSkeleton } from "@/components/patients/table/patients-table";
 
 type PatientsPageProps = {
     searchParams: Promise<{
@@ -20,35 +18,6 @@ type PatientsPageProps = {
     }>;
 };
 
-async function getData({
-    clinicId,
-    search,
-    gender,
-    page,
-    limit,
-    order,
-    orderBy,
-}: {
-    clinicId: string;
-    search?: string;
-    order?: Prisma.SortOrder;
-    orderBy?: "firstName" | "lastName" | "createdAt" | "updatedAt";
-    gender?: Gender;
-    page?: number;
-    limit?: number;
-}): Promise<PaginatedResult<PatientDto>> {
-    const result = await getPatients({
-        userClinicId: clinicId,
-        search,
-        gender,
-        page,
-        limit,
-        order,
-        orderBy,
-    });
-    return { ...result, data: result.data.map((p) => toPatientDto(p)) };
-}
-
 export default async function PatientsPage({
     searchParams,
 }: PatientsPageProps) {
@@ -56,22 +25,16 @@ export default async function PatientsPage({
     const user = await getCurrentUser();
 
     const page = Math.max(1, Number(params.page) || 1);
-
-    const result = await getData({
-        clinicId: user.clinicId!,
-        search: params.search,
-        gender: params.gender
-            ? params.gender.toLowerCase() === "male"
-                ? Gender.MALE
-                : Gender.FEMALE
-            : undefined,
-        page,
-    });
+    const gender = params.gender
+        ? params.gender.toLowerCase() === "male"
+            ? Gender.MALE
+            : Gender.FEMALE
+        : undefined;
 
     const clinicId = user.clinicId;
 
     if (!clinicId) return;
-    const stats = await getDashboardStats({ clinicId });
+    // const stats = await getDashboardStats({ clinicId });
 
     return (
         <div className="relative container mx-auto space-y-8">
@@ -83,14 +46,21 @@ export default async function PatientsPage({
 
             {/* Stats */}
             <Section title="">
-                <StatsSection stats={stats} />
+                <Suspense fallback={<StatsSectionSkeleton />}>
+                    <StatsSectionServer clinicId={clinicId} />
+                </Suspense>
             </Section>
 
             {/* Patients List */}
             <Section title="لائحة المرضى">
-                <div className="space-y-4">
-                    <PatientsTable result={result} />
-                </div>
+                <Suspense fallback={<PatientsTableSkeleton />}>
+                    <PatientsTableServer
+                        clinicId={user.clinicId!}
+                        search={params.search}
+                        gender={gender}
+                        page={page}
+                    />
+                </Suspense>
             </Section>
 
             <FixedAddPatientButton />

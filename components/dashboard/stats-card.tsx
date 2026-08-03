@@ -62,7 +62,7 @@ export function StatsCardSkeleton() {
                     <Skeleton className="h-4 w-24" />
 
                     {/* Value */}
-                    <Skeleton className="h-8 w-28" />
+                    <Skeleton className="h-8 w-10" />
                 </div>
 
                 <div className="flex flex-col items-end gap-4">

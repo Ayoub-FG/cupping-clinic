@@ -2,11 +2,11 @@ import { AdminTopbar } from "@/components/admin-topbar";
 import { Section } from "@/components/section";
 import { CreateSessionFloatingButton } from "@/components/treatment-sessions/create-session-floating-button";
 import { SessionsHeader } from "@/components/treatment-sessions/header/sessions-header";
-import { TreatmentSessionsTable } from "@/components/treatment-sessions/table/treatment-sessions-table";
+import { TreatmentSessionsTableSkeleton } from "@/components/treatment-sessions/table/treatment-sessions-table";
+import { TreatmentSessionsTableServer } from "@/components/treatment-sessions/table/treatment-sessions-table-server";
 import { getCurrentUser } from "@/lib/auth/user";
-import { toTreatmentSessionDto } from "@/lib/dtos/mappers/treatment-session";
-import { getTreatmentSessions } from "@/services/treatment-sessions/get-treatment-sessions";
 import { Prisma } from "@prisma/client";
+import { Suspense } from "react";
 
 type SessionsPageProps = {
     searchParams: Promise<{
@@ -28,18 +28,10 @@ export default async function SessionsPage({
         return;
     }
 
+    // Set up params
     const params = await searchParams;
     const page = Math.max(1, Number(params.page) || 1);
     const limit = params.limit ? Number(params.limit) : undefined;
-
-    const result = await getTreatmentSessions({
-        userClinicId,
-        page,
-        limit,
-        order: params.order,
-        orderBy: params.orderBy,
-        search: params.search,
-    });
 
     return (
         <div className="relative container mx-auto space-y-8">
@@ -51,16 +43,16 @@ export default async function SessionsPage({
 
             {/* Treatment Sessions List */}
             <Section title="لائحة الجلسات">
-                <div className="space-y-4">
-                    <TreatmentSessionsTable
-                        result={{
-                            ...result,
-                            data: result.data.map((ts) =>
-                                toTreatmentSessionDto(ts),
-                            ),
-                        }}
+                <Suspense fallback={<TreatmentSessionsTableSkeleton />}>
+                    <TreatmentSessionsTableServer
+                        clinicId={userClinicId}
+                        page={page}
+                        limit={limit}
+                        order={params.order}
+                        search={params.search}
+                        orderBy={params.orderBy}
                     />
-                </div>
+                </Suspense>
             </Section>
 
             {/* Floating Button */}

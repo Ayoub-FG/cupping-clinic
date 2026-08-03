@@ -1,6 +1,12 @@
 "use client";
-import { DataTable } from "@/components/ui/data-table/data-table";
-import { DataTablePagination } from "@/components/ui/data-table/data-table-pagination";
+import {
+    DataTable,
+    DataTableSkeleton,
+} from "@/components/ui/data-table/data-table";
+import {
+    DataTablePagination,
+    DataTablePaginationSkeleton,
+} from "@/components/ui/data-table/data-table-pagination";
 import { PaymentDto } from "@/lib/dtos/payment";
 import { PaginatedResult } from "@/lib/types/pagination";
 import { PaymentsTableToolbar } from "./payments-table-toolbar";
@@ -35,6 +41,18 @@ export function PaymentsTable({ result }: PaymentsTableProps) {
 
             {/* Pagination */}
             <DataTablePagination pagination={result.pagination} />
+        </div>
+    );
+}
+
+export function PaymentsTableSkeleton() {
+    return (
+        <div className="space-y-6">
+            <PaymentsTableToolbar />
+
+            <DataTableSkeleton rows={8} columns={5} />
+
+            <DataTablePaginationSkeleton />
         </div>
     );
 }

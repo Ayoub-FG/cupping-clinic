@@ -1,11 +1,9 @@
-import { PatientsHeader } from "@/components/patients/header/patients-header";
 import { Section } from "@/components/section";
 import { AdminTopbar } from "@/components/admin-topbar";
 import { getCurrentUser } from "@/lib/auth/user";
 import { ServiceRow } from "@/components/services/table/columns";
 import { getServices } from "@/services/services/get-services";
 import { toServiceDto } from "@/lib/dtos/mappers/service";
-import { CreateServiceFloatingButton } from "@/components/services/create-service-floating-button";
 import { ServicesView } from "@/components/services/services-view";
 import { ServicesHeader } from "@/components/services/header/services-header";
 

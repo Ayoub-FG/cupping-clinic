@@ -2,9 +2,15 @@
 
 import { useState } from "react";
 
-import { DataTable } from "@/components/ui/data-table/data-table";
+import {
+    DataTable,
+    DataTableSkeleton,
+} from "@/components/ui/data-table/data-table";
 import { getColumns, PatientRow } from "./columns";
-import { DataTablePagination } from "@/components/ui/data-table/data-table-pagination";
+import {
+    DataTablePagination,
+    DataTablePaginationSkeleton,
+} from "@/components/ui/data-table/data-table-pagination";
 import { PaginatedResult } from "@/lib/types/pagination";
 import { PatientDto } from "@/lib/dtos/patient";
 import { DeletePatientDialog } from "../delete-patient-dialog";
@@ -60,6 +66,18 @@ export function PatientsTable({
                         : undefined
                 }
             />
+        </div>
+    );
+}
+
+export function PatientsTableSkeleton() {
+    return (
+        <div className="space-y-6">
+            <PatientsTableToolbar />
+
+            <DataTableSkeleton rows={8} columns={6} />
+
+            <DataTablePaginationSkeleton />
         </div>
     );
 }

@@ -12,10 +12,10 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { DataTable } from "@/components/ui/data-table/data-table";
+import { DataTable, DataTableSkeleton } from "@/components/ui/data-table/data-table";
 // import { deleteTreatmentSession } from "@/actions/treatment-sessions/";
 import { getColumns, TreatmentSessionRow } from "./columns"; // adjust path to where getColumns lives
-import { DataTablePagination } from "@/components/ui/data-table/data-table-pagination";
+import { DataTablePagination, DataTablePaginationSkeleton } from "@/components/ui/data-table/data-table-pagination";
 import { PaginatedResult } from "@/lib/types/pagination";
 import { TreatmentSessionDto } from "@/lib/dtos/treatment-session";
 import { TreatmentSessionsTableToolbar } from "./treatment-sessions-table-toolbar";
@@ -99,6 +99,18 @@ export function TreatmentSessionsTable({
                     </AlertDialogFooter>
                 </AlertDialogContent>
             </AlertDialog>
+        </div>
+    );
+}
+
+export function TreatmentSessionsTableSkeleton() {
+    return (
+        <div className="space-y-6">
+            <TreatmentSessionsTableToolbar />
+
+            <DataTableSkeleton rows={8} columns={6} />
+
+            <DataTablePaginationSkeleton />
         </div>
     );
 }
