@@ -1,36 +1,24 @@
 "use server";
 
-import { getSession } from "@/lib/auth/session";
-import { getCurrentUser } from "@/lib/auth/user";
+import { requireAuthorizedUser } from "@/lib/auth/authorization";
 import { failure, success } from "@/lib/helpers/action-result";
 import { deleteService } from "@/services/services/delete-service";
+import { UserRole } from "@prisma/client";
 
 export async function deleteServiceAction(serviceId: string) {
     try {
-        // Authentication
-        const session = await getSession();
-        if (!session) {
-            return failure("Unauthorized", {
-                code: "UNAUTHORIZED",
+        const user = await requireAuthorizedUser();
+
+        if (user.role !== UserRole.Owner) {
+            return failure("Forbidden", {
+                code: "FORBIDDEN",
             });
         }
 
-        const user = await getCurrentUser();
-        if (!user.clinicId) {
-            return failure("Clinic ID missing", {
-                code: "NOT_FOUND",
-            });
-        }
-        const result = await deleteService({
+        await deleteService({
             serviceId,
-            userClinicId: user.clinicId,
+            userClinicId: user.clinicId!,
         });
-
-        if (result.count === 0) {
-            return failure("Service not found", {
-                code: "NOT_FOUND",
-            });
-        }
 
         return success(null);
     } catch (error) {

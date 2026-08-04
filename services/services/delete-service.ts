@@ -9,10 +9,14 @@ export async function deleteService({
     serviceId,
     userClinicId,
 }: DeleteServiceParams) {
-    return prisma.service.deleteMany({
+    return prisma.service.updateMany({
         where: {
             id: serviceId,
             clinicId: userClinicId,
+            isArchived: false,
+        },
+        data: {
+            isArchived: true,
         },
     });
 }

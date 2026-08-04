@@ -1,7 +1,7 @@
 import z from "zod";
 
 export type ErrorCode =
-    "VALIDATION" | "UNAUTHORIZED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL";
+    "VALIDATION" | "UNAUTHORIZED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL" | "FORBIDDEN";
 
 export type ActionResult<T = void> =
     | {
