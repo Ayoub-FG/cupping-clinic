@@ -23,7 +23,7 @@ export type TreatmentSessionDto = Omit<
     services: Array<
         Pick<
             TreatmentSessionServiceDto,
-            "serviceId" | "quantity" | "appliedPrice"
+            "serviceId" | "quantity" | "appliedPrice" | "serviceName"
         > & {
             service: Pick<ServiceDto, "name">;
         }
