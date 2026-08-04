@@ -1,5 +1,7 @@
+import { cacheTags } from "@/lib/cache/tags";
 import { prisma } from "@/lib/prisma";
 import { UpdateServiceInput } from "@/lib/validations/service";
+import { revalidateTag } from "next/cache";
 
 interface UpdateServiceParams {
     clinicId: string;
@@ -31,6 +33,7 @@ export async function updateService({
     });
 
     if (!service) throw new Error("Service not found");
+    revalidateTag(cacheTags.services(clinicId), "max");
 
     return service;
 }

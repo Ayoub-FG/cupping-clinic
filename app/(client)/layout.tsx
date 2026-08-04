@@ -24,7 +24,7 @@ export default async function AdminLayout({
 }) {
     // const user = await getCurrentUser();
     const user = await requireAuthorizedUser();
-    const { gregorian, hijri } = getArabicDates();
+    const { gregorian, hijri } = getArabicDates(new Date());
 
     return (
         <SidebarProvider>

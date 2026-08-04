@@ -1,5 +1,7 @@
+import { cacheTags } from "@/lib/cache/tags";
 import { prisma } from "@/lib/prisma";
 import { UpdatePatientInput } from "@/lib/validations/patient";
+import { revalidateTag } from "next/cache";
 
 interface UpdatePatientParams {
     clinicId: string;
@@ -24,5 +26,6 @@ export async function updatePatient({
 
     if (!patient) throw new Error("Patient not found");
 
+    revalidateTag(cacheTags.patients(clinicId), "max");
     return patient;
 }

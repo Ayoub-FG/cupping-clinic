@@ -3,7 +3,6 @@ import { AdminTopbar } from "@/components/admin-topbar";
 import { getCurrentUser } from "@/lib/auth/user";
 import { ServiceRow } from "@/components/services/table/columns";
 import { getServices } from "@/services/services/get-services";
-import { toServiceDto } from "@/lib/dtos/mappers/service";
 import { ServicesView } from "@/components/services/services-view";
 import { ServicesHeader } from "@/components/services/header/services-header";
 
@@ -13,7 +12,7 @@ export const metadata = {
 
 async function getData(clinicId: string): Promise<ServiceRow[]> {
     const services = await getServices({ userClinicId: clinicId });
-    return services.map((s) => toServiceDto(s));
+    return services;
 }
 
 export default async function ServicesPage() {

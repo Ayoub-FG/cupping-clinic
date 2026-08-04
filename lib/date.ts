@@ -4,7 +4,7 @@ export function toWesternDigits(str: string) {
     return str.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d).toString());
 }
 
-export function getArabicDates(date = new Date()) {
+export function getArabicDates(date: Date) {
     const hijri = toWesternDigits(
         new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
             weekday: "long",

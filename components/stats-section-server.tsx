@@ -3,7 +3,8 @@ import { StatsSection } from "./stats-section";
 
 export async function StatsSectionServer({ clinicId }: { clinicId: string }) {
     if (!clinicId) return;
-    const stats = await getDashboardStats({ clinicId });
+    const now = new Date();
+    const stats = await getDashboardStats({ clinicId, now });
 
     return <StatsSection stats={stats} />;
 }

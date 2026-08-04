@@ -1,6 +1,10 @@
+import { cacheTags } from "@/lib/cache/tags";
+import { toPaymentDto } from "@/lib/dtos/mappers/payment";
+import { PaymentDto } from "@/lib/dtos/payment";
 import { prisma } from "@/lib/prisma";
 import { PaginatedResult } from "@/lib/types/pagination";
-import { Payment, Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
+import { cacheTag } from "next/cache";
 
 interface GetPaymentsParams {
     userClinicId: string;
@@ -17,7 +21,10 @@ export async function getPayments({
     orderBy = "createdAt",
     page = 1,
     limit = 10,
-}: GetPaymentsParams): Promise<PaginatedResult<Payment>> {
+}: GetPaymentsParams): Promise<PaginatedResult<PaymentDto>> {
+    "use cache";
+    cacheTag(cacheTags.payments(userClinicId));
+
     const where: Prisma.PaymentWhereInput = {
         treatmentSession: {
             clinicId: userClinicId,
@@ -44,7 +51,7 @@ export async function getPayments({
     const currentPage = page;
     const totalPages = pageSize === 0 ? 1 : Math.ceil(totalItems / pageSize);
     return {
-        data,
+        data: data.map((payment) => toPaymentDto(payment)),
         pagination: {
             hasNextPage: currentPage < totalPages,
             hasPreviousPage: currentPage > 1,

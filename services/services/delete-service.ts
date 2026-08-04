@@ -1,4 +1,6 @@
+import { cacheTags } from "@/lib/cache/tags";
 import { prisma } from "@/lib/prisma";
+import { revalidateTag } from "next/cache";
 
 interface DeleteServiceParams {
     serviceId: string;
@@ -9,7 +11,7 @@ export async function deleteService({
     serviceId,
     userClinicId,
 }: DeleteServiceParams) {
-    return prisma.service.updateMany({
+    const archivedService = prisma.service.updateMany({
         where: {
             id: serviceId,
             clinicId: userClinicId,
@@ -19,4 +21,8 @@ export async function deleteService({
             isArchived: true,
         },
     });
+
+    revalidateTag(cacheTags.services(userClinicId), "max");
+    
+    return archivedService;
 }

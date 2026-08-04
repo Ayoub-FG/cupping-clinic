@@ -2,7 +2,7 @@ import { getArabicDates } from "@/lib/date";
 import { Card, CardContent } from "./ui/card";
 
 export default function DateCard() {
-    const { hijri, gregorian } = getArabicDates();
+    const { hijri, gregorian } = getArabicDates(new Date());
 
     return (
         <Card className="w-fit">

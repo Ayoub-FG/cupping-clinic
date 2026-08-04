@@ -1,6 +1,8 @@
+import { cacheTags } from "@/lib/cache/tags";
 import { prisma } from "@/lib/prisma";
 import { type CreateSessionInput } from "@/lib/validations/session";
 import { TreatmentSessionStatus } from "@prisma/client";
+import { revalidateTag } from "next/cache";
 
 interface CreateTreatmentSessionParams {
     clinicId: string;
@@ -85,6 +87,10 @@ export async function createTreatmentSession({
 
         return created;
     });
+
+    revalidateTag(cacheTags.treatmentSessions(clinicId), "max");
+    revalidateTag(cacheTags.dashboard(clinicId), "max");
+    revalidateTag(cacheTags.payments(clinicId), "max");
 
     return session;
 }

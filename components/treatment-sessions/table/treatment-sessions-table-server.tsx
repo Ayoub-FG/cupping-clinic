@@ -1,6 +1,5 @@
 import { getTreatmentSessions } from "@/services/treatment-sessions/get-treatment-sessions";
 import { TreatmentSessionsTable } from "./treatment-sessions-table";
-import { toTreatmentSessionDto } from "@/lib/dtos/mappers/treatment-session";
 import { Prisma } from "@prisma/client";
 
 interface TreatmentSessionsTableServerProps {
@@ -28,12 +27,5 @@ export async function TreatmentSessionsTableServer({
         orderBy,
         search,
     });
-    return (
-        <TreatmentSessionsTable
-            result={{
-                ...result,
-                data: result.data.map((ts) => toTreatmentSessionDto(ts)),
-            }}
-        />
-    );
+    return <TreatmentSessionsTable result={result} />;
 }

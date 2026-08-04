@@ -1,8 +1,11 @@
+import { cacheTags } from "@/lib/cache/tags";
 import { getDayRange, getMonthRange } from "@/lib/date";
 import { prisma } from "@/lib/prisma";
 import { subDays, subMonths } from "date-fns";
+import { cacheLife, cacheTag } from "next/cache";
 
 interface GetDashboardStatsParams {
+    now: Date;
     clinicId: string;
 }
 
@@ -75,8 +78,12 @@ function calculatePercentageChange(current: number, previous: number) {
     return (current - previous) / previous;
 }
 
-export async function getDashboardStats({ clinicId }: GetDashboardStatsParams) {
-    const now = new Date();
+export async function getDashboardStats({
+    clinicId,
+    now,
+}: GetDashboardStatsParams) {
+    "use cache";
+    cacheTag(cacheTags.dashboard(clinicId));
 
     const { start: todayStart, end: todayEnd } = getDayRange(now);
     const { start: yesterdayStart, end: yesterdayEnd } = getDayRange(

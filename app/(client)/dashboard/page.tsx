@@ -6,6 +6,7 @@ import { StatsSectionSkeleton } from "@/components/stats-section";
 import { StatsSectionServer } from "@/components/stats-section-server";
 import { getCurrentUser } from "@/lib/auth/user";
 import { getArabicDates } from "@/lib/date";
+import { connection } from "next/server";
 import { Suspense } from "react";
 
 export const metadata = {
@@ -13,7 +14,8 @@ export const metadata = {
 };
 
 export default async function DashboardPage() {
-    const { gregorian, hijri } = getArabicDates();
+    await connection();
+    const { gregorian, hijri } = getArabicDates(new Date());
     const user = await getCurrentUser();
 
     const clinicId = user.clinicId;

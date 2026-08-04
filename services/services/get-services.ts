@@ -1,5 +1,8 @@
+import { cacheTags } from "@/lib/cache/tags";
+import { toServiceDto } from "@/lib/dtos/mappers/service";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
+import { cacheTag } from "next/cache";
 
 interface GetServicesParams {
     userClinicId: string;
@@ -23,6 +26,9 @@ export async function getServices({
 
     includeArchived = false,
 }: GetServicesParams) {
+    "use cache";
+    cacheTag(cacheTags.services(userClinicId));
+
     const where: Prisma.ServiceWhereInput = {
         clinicId: userClinicId,
         ...(includeArchived ? {} : { isArchived: false }),
@@ -34,7 +40,7 @@ export async function getServices({
         where.name = { contains: q, mode: "insensitive" };
     }
 
-    return await prisma.service.findMany({
+    const services = await prisma.service.findMany({
         where,
         orderBy: {
             [orderBy]: order,
@@ -42,4 +48,6 @@ export async function getServices({
         skip: Math.max(0, (page - 1) * limit),
         take: Math.min(Math.max(limit, 1), 100),
     });
+
+    return services.map((s) => toServiceDto(s));
 }

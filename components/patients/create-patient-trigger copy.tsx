@@ -29,7 +29,8 @@ export function CreatePatientTrigger({ children }: CreatePatientTriggerProps) {
                 onOpenChange={onOpenChange}
                 onSubmit={async (values) => {
                     await createPatientAction(values);
-                    // e.g. router.refresh() or toast.success("تمت الإضافة")
+                    router.refresh();
+                    // TODO: Add toast
                 }}
             />
         </>

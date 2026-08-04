@@ -1,7 +1,9 @@
-import { PatientPayload } from "@/lib/dtos/patient";
+import { cacheTags } from "@/lib/cache/tags";
+import { PatientDto } from "@/lib/dtos/patient";
 import { prisma } from "@/lib/prisma";
 import { PaginatedResult } from "@/lib/types/pagination";
 import { Gender, Prisma } from "@prisma/client";
+import { cacheTag } from "next/cache";
 
 interface GetPatientsParams {
     userClinicId: string;
@@ -25,7 +27,10 @@ export async function getPatients({
     order = "desc",
     page = 1,
     limit = 10,
-}: GetPatientsParams): Promise<PaginatedResult<PatientPayload>> {
+}: GetPatientsParams): Promise<PaginatedResult<PatientDto>> {
+    "use cache";
+    cacheTag(cacheTags.patients(userClinicId));
+
     const where: Prisma.PatientWhereInput = { clinicId: userClinicId };
 
     const q = search?.trim();
