@@ -17,7 +17,7 @@ export const auth = betterAuth({
         enabled: true,
         autoSignIn: false,
     },
-    trustedOrigins:  trustedOrigins.filter(
-        (origin): origin is string => Boolean(origin)
-    ),,
+    trustedOrigins: trustedOrigins.filter((origin): origin is string =>
+        Boolean(origin),
+    ),
 });
