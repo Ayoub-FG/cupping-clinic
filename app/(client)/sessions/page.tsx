@@ -8,6 +8,10 @@ import { getCurrentUser } from "@/lib/auth/user";
 import { Prisma } from "@prisma/client";
 import { Suspense } from "react";
 
+export const metadata = {
+    title: "الجلسات",
+};
+
 type SessionsPageProps = {
     searchParams: Promise<{
         search?: string;

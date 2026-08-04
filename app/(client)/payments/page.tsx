@@ -5,6 +5,10 @@ import { Section } from "@/components/section";
 import { getCurrentUser } from "@/lib/auth/user";
 import { Suspense } from "react";
 
+export const metadata = {
+    title: "عمليات الدفع",
+};
+
 export default async function PaymentsPage() {
     const user = await getCurrentUser();
     const clinicId = user.clinicId;

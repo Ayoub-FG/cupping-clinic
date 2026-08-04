@@ -2,12 +2,15 @@ import { AdminTopbar } from "@/components/admin-topbar";
 import { QuickActionsGrid } from "@/components/dashboard/quick-actions-grid";
 import WelcomeCard from "@/components/dashboard/welcome-card";
 import { Section } from "@/components/section";
-import { StatsSection, StatsSectionSkeleton } from "@/components/stats-section";
+import { StatsSectionSkeleton } from "@/components/stats-section";
 import { StatsSectionServer } from "@/components/stats-section-server";
 import { getCurrentUser } from "@/lib/auth/user";
 import { getArabicDates } from "@/lib/date";
-import { getDashboardStats } from "@/services/dashboard/get-dashboard-stats";
 import { Suspense } from "react";
+
+export const metadata = {
+    title: "لوحة التحكم",
+};
 
 export default async function DashboardPage() {
     const { gregorian, hijri } = getArabicDates();

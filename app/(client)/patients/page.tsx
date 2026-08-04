@@ -10,6 +10,10 @@ import { PatientsTableServer } from "@/components/patients/table/patients-table-
 import { PatientsTableSkeleton } from "@/components/patients/table/patients-table";
 import { Gender } from "@/lib/types/gender";
 
+export const metadata = {
+    title: "المرضى",
+};
+
 type PatientsPageProps = {
     searchParams: Promise<{
         search?: string;

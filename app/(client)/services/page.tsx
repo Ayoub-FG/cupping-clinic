@@ -7,6 +7,10 @@ import { toServiceDto } from "@/lib/dtos/mappers/service";
 import { ServicesView } from "@/components/services/services-view";
 import { ServicesHeader } from "@/components/services/header/services-header";
 
+export const metadata = {
+    title: "الخدمات",
+};
+
 async function getData(clinicId: string): Promise<ServiceRow[]> {
     const services = await getServices({ userClinicId: clinicId });
     return services.map((s) => toServiceDto(s));

@@ -6,6 +6,10 @@ import { toServiceDto } from "@/lib/dtos/mappers/service";
 import { getDoctors } from "@/services/doctors/get-doctors";
 import { getServices } from "@/services/services/get-services";
 
+export const metadata = {
+    title: "جلسة جديدة",
+};
+
 export default async function NewSessionPage() {
     const user = await getCurrentUser();
     const clinicId = user.clinicId;
@@ -19,7 +23,7 @@ export default async function NewSessionPage() {
         getServices({ userClinicId: clinicId }),
     ]);
 
-    const services = servicesResult.map(s => toServiceDto(s));
+    const services = servicesResult.map((s) => toServiceDto(s));
 
     return (
         <div className="relative container mx-auto space-y-8 pb-28">

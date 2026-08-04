@@ -1,11 +1,5 @@
-import QuickActionsGrid from "@/components/quick-actions-grid";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-    return (
-        <div className="">
-            <QuickActionsGrid />
-
-            
-        </div>
-    );
+    redirect("/dashboard");
 }

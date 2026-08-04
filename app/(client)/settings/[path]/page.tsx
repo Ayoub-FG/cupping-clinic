@@ -8,6 +8,10 @@ import { Settings } from "@/components/auth/settings/settings";
 import { auth } from "@/lib/auth/auth";
 import { getQueryClient } from "@/lib/query-client";
 
+export const metadata = {
+    title: "الإعدادات",
+};
+
 export default async function SettingsPage({
     params,
 }: {
