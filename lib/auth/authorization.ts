@@ -3,8 +3,9 @@ import { prisma } from "../prisma";
 import { SubscriptionStatus } from "@prisma/client";
 import { auth } from "./auth";
 import { headers } from "next/headers";
+import { cache } from "react";
 
-export async function requireAuthorizedUser() {
+export const requireAuthorizedUser = cache(async () => {
     try {
         // Require Session + User
         const session = await auth.api.getSession({ headers: await headers() });
@@ -69,4 +70,4 @@ export async function requireAuthorizedUser() {
         console.error(error);
         throw error;
     }
-}
+});
