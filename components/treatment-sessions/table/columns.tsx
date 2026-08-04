@@ -75,7 +75,7 @@ export function getColumns({
                                 variant="outline"
                                 className="whitespace-nowrap"
                             >
-                                {s.service.name}
+                                {s.serviceName}
                                 {s.quantity > 1 ? ` ×${s.quantity}` : ""}
                             </Badge>
                         ))}

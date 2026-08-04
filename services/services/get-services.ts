@@ -6,6 +6,7 @@ interface GetServicesParams {
 
     orderBy?: "name" | "createdAt" | "updatedAt";
     order?: Prisma.SortOrder;
+    includeArchived?: boolean;
 
     search?: string;
     limit?: number;
@@ -19,10 +20,13 @@ export async function getServices({
     order = "desc",
     page = 1,
     limit = 10,
-}: GetServicesParams) {
-    const where: Prisma.ServiceWhereInput = {};
 
-    where.clinicId = userClinicId;
+    includeArchived = false,
+}: GetServicesParams) {
+    const where: Prisma.ServiceWhereInput = {
+        clinicId: userClinicId,
+        ...(includeArchived ? {} : { isArchived: false }),
+    };
 
     const q = search?.trim();
 
