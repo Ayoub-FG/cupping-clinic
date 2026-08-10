@@ -48,11 +48,6 @@ export function Navbar() {
                         {/* Action Buttons */}
                         <div className="md:flex gap-2 hidden">
                             {/* Log In */}
-                            {/* <Button
-                                className="h-12 px-6"
-                                variant={"sign-in"}
-                                render={<Link href="/auth/sign-in" />}
-                            /> */}
                             <Button
                                 nativeButton={false}
                                 render={<Link href="/auth/sign-in" />}

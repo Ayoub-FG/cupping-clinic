@@ -108,7 +108,7 @@ function StepVisual({
     opacity,
 }: {
     step: StepType;
-    opacity: MotionValue<number>;
+    opacity: MotionValue;
 }) {
     return (
         <motion.div
@@ -122,30 +122,26 @@ function StepVisual({
             <Dialog>
                 <DialogTrigger
                     render={
-                        <button className="block w-full cursor-zoom-in text-left" />
-                    }
-                >
-                    <div className="overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 p-2 shadow-2xl">
-                        <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/5 bg-neutral-950">
+                        <button className="block w-full cursor-zoom-in overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 p-2 shadow-2xl">
                             <Image
                                 src={step.image}
                                 alt={step.title}
-                                fill
-                                className="object-contain"
+                                width={1600}
+                                height={1000}
+                                className="h-auto w-full rounded-2xl"
                             />
-                        </div>
-                    </div>
-                </DialogTrigger>
+                        </button>
+                    }
+                />
 
-                <DialogContent className="w-full border-none bg-transparent p-0 shadow-none">
-                    <div className="relative h-[90vh] w-full">
-                        <Image
-                            src={step.image}
-                            alt=""
-                            fill
-                            className="object-contain scale-300"
-                        />
-                    </div>
+                <DialogContent className=" flex h-dvh w-dvw max-w-none items-center justify-center border-none bg-black/90 p-4 shadow-none">
+                    <Image
+                        src={step.image}
+                        alt={step.title}
+                        width={2400}
+                        height={1600}
+                        className=" max-h-[90dvh] max-w-[95vw] h-auto w-auto object-contain"
+                    />
                 </DialogContent>
             </Dialog>
 
@@ -154,25 +150,26 @@ function StepVisual({
                 <Dialog>
                     <DialogTrigger
                         render={
-                            <button className="absolute left-1/2 -bottom-10 z-10 w-[42%] -translate-x-1/2 cursor-zoom-in overflow-hidden rounded-xl border border-white/8 bg-neutral-900/80 p-1 shadow-xl backdrop-blur-sm" />
+                            <button className="absolute -bottom-10 left-1/2 z-10 w-[42%] -translate-x-1/2 cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-neutral-900/90 p-1 shadow-xl backdrop-blur-sm">
+                                <Image
+                                    src={step.secondImage}
+                                    alt={`${step.title}-2`}
+                                    width={800}
+                                    height={600}
+                                    className="h-auto w-full rounded-lg"
+                                />
+                            </button>
                         }
-                    >
-                        <Image
-                            src={step.secondImage}
-                            alt=""
-                            className="h-auto w-full rounded-lg"
-                        />
-                    </DialogTrigger>
+                    />
 
-                    <DialogContent className="max-w-[95vw] border-none bg-transparent p-0 shadow-none">
-                        <div className="relative h-[90vh] w-full">
-                            <Image
-                                src={step.secondImage}
-                                alt=""
-                                fill
-                                className="object-contain h-auto w-full scale-200"
-                            />
-                        </div>
+                    <DialogContent className="flex h-dvh w-dvw max-w-none items-center justify-center border-none bg-black/90 p-4 shadow-none">
+                        <Image
+                            src={step.image}
+                            alt={`${step.title}-2`}
+                            width={2400}
+                            height={1600}
+                            className="max-h-[90dvh] max-w-[95vw] h-auto w-auto object-contain"
+                        />
                     </DialogContent>
                 </Dialog>
             )}
