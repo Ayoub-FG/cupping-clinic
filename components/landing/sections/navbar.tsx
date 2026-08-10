@@ -1,7 +1,7 @@
 import Image from "next/image";
 import fullLogoImage from "@/public/nuvi-full-logo-light.png";
 import symbolLogoImage from "@/public/nuvi-symbol-logo-light.png";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { MobileMenu } from "@/components/landing/mobile-menu";
 import { navLinks } from "@/services/landing/data/nav-links";

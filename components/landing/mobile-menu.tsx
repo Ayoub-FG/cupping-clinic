@@ -169,12 +169,22 @@ export function MobileMenu() {
                             ))}
 
                             {/* Log In */}
-                            <Button className="mx-auto p-5" variant={"sign-in"}>
-                                Log In
+                            <Button
+                                nativeButton={false}
+                                render={<Link href="/auth/sign-in" />}
+                                className="h-12 px-6"
+                                variant="sign-in"
+                            >
+                                تسجيل الدخول
                             </Button>
                             {/* Sign Up */}
-                            <Button className="mx-auto p-5" variant={"sign-up"}>
-                                Sign Up
+                            <Button
+                                nativeButton={false}
+                                render={<Link href="/auth/sign-in" />}
+                                className="h-12 px-6"
+                                variant="sign-up"
+                            >
+                                جرّب مجانا
                             </Button>
                         </nav>
                     </motion.div>
