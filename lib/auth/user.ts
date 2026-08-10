@@ -1,18 +1,29 @@
+import { headers } from "next/headers";
 import { prisma } from "../prisma";
-import { requireSession } from "./session";
+import { auth } from "./auth";
+import { redirect } from "next/navigation";
+import { cache } from "react";
 
-export async function getCurrentUser() {
-    const session = await requireSession();
+export const getCurrentUser = cache(async () => {
+    const session = await auth.api.getSession({
+        headers: await headers(),
+    });
 
-    const user = await prisma.user.findUniqueOrThrow({
+    if (!session) {
+        redirect("/auth/sign-in");
+    }
+
+    return prisma.user.findUniqueOrThrow({
         where: {
             id: session.user.id,
         },
         include: {
-            clinic: true,
+            clinic: {
+                include: {
+                    subscription: true,
+                },
+            },
             doctor: true,
         },
     });
-
-    return user;
-}
+});

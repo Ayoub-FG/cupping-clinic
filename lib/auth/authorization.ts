@@ -1,29 +1,11 @@
 import { redirect } from "next/navigation";
-import { prisma } from "../prisma";
 import { SubscriptionStatus } from "@prisma/client";
-import { auth } from "./auth";
-import { headers } from "next/headers";
 import { cache } from "react";
+import { getCurrentUser } from "./user";
 
 export const requireAuthorizedUser = cache(async () => {
     try {
-        // Require Session + User
-        const session = await auth.api.getSession({ headers: await headers() });
-        if (!session) redirect("/auth/sign-in");
-
-        const user = await prisma.user.findUniqueOrThrow({
-            where: {
-                id: session.user.id,
-            },
-            include: {
-                clinic: {
-                    include: {
-                        subscription: true,
-                    },
-                },
-                doctor: true,
-            },
-        });
+        const user = await getCurrentUser();
 
         if (!user.isActive) {
             // TODO: Redirect to 'Account Disabled'
