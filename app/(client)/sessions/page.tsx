@@ -1,4 +1,5 @@
 import { AdminTopbar } from "@/components/admin-topbar";
+import { DashboardContainer } from "@/components/dashboard-container";
 import { Section } from "@/components/section";
 import { CreateSessionFloatingButton } from "@/components/treatment-sessions/create-session-floating-button";
 import { SessionsHeader } from "@/components/treatment-sessions/header/sessions-header";
@@ -38,29 +39,31 @@ export default async function SessionsPage({
     const limit = params.limit ? Number(params.limit) : undefined;
 
     return (
-        <div className="relative container mx-auto space-y-8">
-            {/* Topbar */}
+        <div className="w-full">
             <AdminTopbar />
 
-            {/* Header */}
-            <SessionsHeader />
+            <DashboardContainer>
+                <div className="relative mx-auto space-y-8">
+                    <SessionsHeader />
 
-            {/* Treatment Sessions List */}
-            <Section title="لائحة الجلسات">
-                <Suspense fallback={<TreatmentSessionsTableSkeleton />}>
-                    <TreatmentSessionsTableServer
-                        clinicId={userClinicId}
-                        page={page}
-                        limit={limit}
-                        order={params.order}
-                        search={params.search}
-                        orderBy={params.orderBy}
-                    />
-                </Suspense>
-            </Section>
+                    {/* Treatment Sessions List */}
+                    <Section title="لائحة الجلسات">
+                        <Suspense fallback={<TreatmentSessionsTableSkeleton />}>
+                            <TreatmentSessionsTableServer
+                                clinicId={userClinicId}
+                                page={page}
+                                limit={limit}
+                                order={params.order}
+                                search={params.search}
+                                orderBy={params.orderBy}
+                            />
+                        </Suspense>
+                    </Section>
 
-            {/* Floating Button */}
-            <CreateSessionFloatingButton />
+                    {/* Floating Button */}
+                    <CreateSessionFloatingButton />
+                </div>
+            </DashboardContainer>
         </div>
     );
 }

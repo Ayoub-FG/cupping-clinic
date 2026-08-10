@@ -3,7 +3,7 @@ import { ExportSessionsButton } from "./export-sessions-button";
 
 export function SessionsHeader() {
     return (
-        <section className="flex flex-row justify-between items-center">
+        <section className="flex flex-col gap-4 sm:flex-row justify-between sm:items-center">
             {/* Title + Description */}
             <div className="flex flex-col gap-2">
                 <h2 className="text-xl md:text-3xl text-black font-bold">
@@ -15,7 +15,7 @@ export function SessionsHeader() {
             </div>
 
             {/* Buttons */}
-            <div className="gap-2 hidden sm:flex">
+            <div className="flex flex-row mx-auto sm:mx-0 gap-2">
                 <AddSessionButton />
                 <ExportSessionsButton />
             </div>

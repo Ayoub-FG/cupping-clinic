@@ -24,6 +24,7 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    useSidebar,
 } from "./ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import {
@@ -54,6 +55,7 @@ interface AppSidebarProps {
 
 export default function AppSidebar({ user }: AppSidebarProps) {
     const pathname = usePathname();
+    const { setOpenMobile } = useSidebar();
     const userName = user.name;
     const userRole = user.role;
     const userImage = user.image;
@@ -113,6 +115,9 @@ export default function AppSidebar({ user }: AppSidebarProps) {
                                             render={
                                                 <Link
                                                     href={item.url}
+                                                    onClick={() =>
+                                                        setOpenMobile(false)
+                                                    }
                                                     className="flex items-center gap-3"
                                                 />
                                             }

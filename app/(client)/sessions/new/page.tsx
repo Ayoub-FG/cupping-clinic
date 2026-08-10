@@ -1,4 +1,5 @@
 import { AdminTopbar } from "@/components/admin-topbar";
+import { DashboardContainer } from "@/components/dashboard-container";
 import { PageHeader } from "@/components/page-header";
 import { NewSessionForm } from "@/components/treatment-sessions/new/new-session-form";
 import { getCurrentUser } from "@/lib/auth/user";
@@ -23,13 +24,18 @@ export default async function NewSessionPage() {
     ]);
 
     return (
-        <div className="relative container mx-auto space-y-8 pb-28">
+        <div className="w-full">
             <AdminTopbar />
-            <PageHeader
-                title="جلسة جديدة"
-                description="أدخل بيانات المريض والجلسة، ثم ابدأ الجلسة أو احجز موعدًا"
-            />
-            <NewSessionForm doctors={doctors} services={services} />
+
+            <DashboardContainer>
+                <div className="relative mx-auto space-y-8 pb-28">
+                    <PageHeader
+                        title="جلسة جديدة"
+                        description="أدخل بيانات المريض والجلسة، ثم ابدأ الجلسة أو احجز موعدًا"
+                    />
+                    <NewSessionForm doctors={doctors} services={services} />
+                </div>
+            </DashboardContainer>
         </div>
     );
 }

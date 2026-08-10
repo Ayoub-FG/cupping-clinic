@@ -7,12 +7,10 @@ interface SectionProps {
 
 export function Section({ title, children }: SectionProps) {
     return (
-        <section className="space-y-4">
-            {title && (
-                <h2 className="text-2xl font-bold text-foreground">{title}</h2>
-            )}
+        <section className="min-w-0">
+            {title && <h2 className="mb-4 text-lg font-semibold">{title}</h2>}
 
-            <div>{children}</div>
+            <div className="min-w-0">{children}</div>
         </section>
     );
 }

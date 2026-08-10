@@ -9,6 +9,7 @@ import { StatsSectionServer } from "@/components/stats-section-server";
 import { PatientsTableServer } from "@/components/patients/table/patients-table-server";
 import { PatientsTableSkeleton } from "@/components/patients/table/patients-table";
 import { Gender } from "@/lib/types/gender";
+import { DashboardContainer } from "@/components/dashboard-container";
 
 export const metadata = {
     title: "المرضى",
@@ -41,32 +42,33 @@ export default async function PatientsPage({
     // const stats = await getDashboardStats({ clinicId });
 
     return (
-        <div className="relative container mx-auto space-y-8">
-            {/* Topbar */}
+        <div className="w-full">
             <AdminTopbar />
 
-            {/* Header */}
-            <PatientsHeader />
+            <DashboardContainer>
+                <div className="space-y-6 sm:space-y-8">
+                    <PatientsHeader />
 
-            {/* Stats */}
-            <Section title="">
-                <Suspense fallback={<StatsSectionSkeleton />}>
-                    <StatsSectionServer clinicId={clinicId} />
-                </Suspense>
-            </Section>
+                    {/* Stats */}
+                    <Section title="الإحصائيات">
+                        <Suspense fallback={<StatsSectionSkeleton />}>
+                            <StatsSectionServer clinicId={clinicId} />
+                        </Suspense>
+                    </Section>
 
-            {/* Patients List */}
-            <Section title="لائحة المرضى">
-                <Suspense fallback={<PatientsTableSkeleton />}>
-                    <PatientsTableServer
-                        clinicId={user.clinicId!}
-                        search={params.search}
-                        gender={gender}
-                        page={page}
-                    />
-                </Suspense>
-            </Section>
-
+                    {/* Patients List */}
+                    <Section title="لائحة المرضى">
+                        <Suspense fallback={<PatientsTableSkeleton />}>
+                            <PatientsTableServer
+                                clinicId={user.clinicId!}
+                                search={params.search}
+                                gender={gender}
+                                page={page}
+                            />
+                        </Suspense>
+                    </Section>
+                </div>
+            </DashboardContainer>
             <FixedAddPatientButton />
         </div>
     );

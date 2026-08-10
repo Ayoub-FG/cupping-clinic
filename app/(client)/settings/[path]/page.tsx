@@ -7,6 +7,8 @@ import { notFound, redirect } from "next/navigation";
 import { Settings } from "@/components/auth/settings/settings";
 import { auth } from "@/lib/auth/auth";
 import { getQueryClient } from "@/lib/query-client";
+import { AdminTopbar } from "@/components/admin-topbar";
+import { DashboardContainer } from "@/components/dashboard-container";
 
 export const metadata = {
     title: "الإعدادات",
@@ -40,8 +42,14 @@ export default async function SettingsPage({
 
     return (
         <HydrationBoundary state={dehydrate(queryClient)}>
-            <div className="w-full max-w-3xl mx-auto p-4 md:p-6">
-                <Settings path={path} />
+            <div className="w-full">
+                <AdminTopbar />
+
+                <DashboardContainer>
+                    <div className="w-full max-w-3xl mx-auto p-4 md:p-6">
+                        <Settings path={path} />
+                    </div>
+                </DashboardContainer>
             </div>
         </HydrationBoundary>
     );

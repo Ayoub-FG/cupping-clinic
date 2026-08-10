@@ -5,6 +5,7 @@ import { ServiceRow } from "@/components/services/table/columns";
 import { getServices } from "@/services/services/get-services";
 import { ServicesView } from "@/components/services/services-view";
 import { ServicesHeader } from "@/components/services/header/services-header";
+import { DashboardContainer } from "@/components/dashboard-container";
 
 export const metadata = {
     title: "الخدمات",
@@ -20,23 +21,21 @@ export default async function ServicesPage() {
     const data = await getData(user.clinicId!);
 
     return (
-        <div className="relative container mx-auto space-y-8">
-            {/* Topbar */}
+        <div className="w-full">
             <AdminTopbar />
 
-            {/* Header */}
-            <ServicesHeader />
+            <DashboardContainer>
+                <div className="relative mx-auto space-y-8">
+                    <ServicesHeader />
 
-            {/* Stats */}
-            {/* <Section title=""><StatsSection /></Section> */}
+                    {/* Services List */}
+                    <Section title="لائحة الخدمات">
+                        <ServicesView data={data} />
+                    </Section>
 
-            {/* Services List */}
-            <Section title="لائحة الخدمات">
-                {/* <ServicesTable columns={columns} data={data} /> */}
-                <ServicesView data={data} />
-            </Section>
-
-            {/* <CreateServiceFloatingButton /> */}
+                    {/* <CreateServiceFloatingButton /> */}
+                </div>
+            </DashboardContainer>
         </div>
     );
 }

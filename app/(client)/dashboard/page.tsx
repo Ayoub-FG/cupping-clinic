@@ -1,4 +1,5 @@
 import { AdminTopbar } from "@/components/admin-topbar";
+import { DashboardContainer } from "@/components/dashboard-container";
 import { QuickActionsGrid } from "@/components/dashboard/quick-actions-grid";
 import WelcomeCard from "@/components/dashboard/welcome-card";
 import { Section } from "@/components/section";
@@ -25,30 +26,30 @@ export default async function DashboardPage() {
     // const stats = await getDashboardStats({ clinicId });
 
     return (
-        <div className="flex flex-col container space-y-8 w-full">
+        <div className="w-full">
             <AdminTopbar />
 
-            <WelcomeCard
-                name={user?.name}
-                hijriDate={"اليوم " + hijri}
-                gregorianDate={"الموافق لـ " + gregorian}
-            />
+            <DashboardContainer>
+                <div className="flex flex-col space-y-8">
+                    <WelcomeCard
+                        name={user?.name}
+                        hijriDate={"اليوم " + hijri}
+                        gregorianDate={"الموافق لـ " + gregorian}
+                    />
 
-            {/* <Section title="آخر الإحصائيات">
-                <StatsSection stats={stats} />
-            </Section> */}
+                    {/* Stats */}
+                    <Section title="آخر الإحصائيات">
+                        {/* <StatsSection stats={stats} /> */}
+                        <Suspense fallback={<StatsSectionSkeleton />}>
+                            <StatsSectionServer clinicId={clinicId} />
+                        </Suspense>
+                    </Section>
 
-            {/* Stats */}
-            <Section title="آخر الإحصائيات">
-                {/* <StatsSection stats={stats} /> */}
-                <Suspense fallback={<StatsSectionSkeleton />}>
-                    <StatsSectionServer clinicId={clinicId} />
-                </Suspense>
-            </Section>
-
-            <Section title="إجراءات سريعة">
-                <QuickActionsGrid />
-            </Section>
+                    <Section title="إجراءات سريعة">
+                        <QuickActionsGrid />
+                    </Section>
+                </div>
+            </DashboardContainer>
         </div>
     );
 }

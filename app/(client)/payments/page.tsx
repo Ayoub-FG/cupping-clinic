@@ -1,4 +1,5 @@
 import { AdminTopbar } from "@/components/admin-topbar";
+import { DashboardContainer } from "@/components/dashboard-container";
 import { PaymentsTableSkeleton } from "@/components/payments/table/payments-table";
 import { PaymentsTableServer } from "@/components/payments/table/payments-table-server";
 import { Section } from "@/components/section";
@@ -16,22 +17,19 @@ export default async function PaymentsPage() {
     if (!clinicId) return;
 
     return (
-        <div className="relative container mx-auto space-y-8">
-            {/* Topbar */}
+        <div className="w-full">
             <AdminTopbar />
 
-            {/* Header */}
-
-            {/* Stats */}
-            {/* <Section title="">
-            </Section> */}
-
-            {/* Payments List */}
-            <Section title="لائحة عمليات الدفع">
-                <Suspense fallback={<PaymentsTableSkeleton />}>
-                    <PaymentsTableServer clinicId={clinicId} />
-                </Suspense>
-            </Section>
+            <DashboardContainer>
+                <div className="mx-auto space-y-8">
+                    {/* Payments List */}
+                    <Section title="لائحة عمليات الدفع">
+                        <Suspense fallback={<PaymentsTableSkeleton />}>
+                            <PaymentsTableServer clinicId={clinicId} />
+                        </Suspense>
+                    </Section>
+                </div>
+            </DashboardContainer>
         </div>
     );
 }
