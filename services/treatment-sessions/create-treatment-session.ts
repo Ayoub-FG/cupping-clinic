@@ -2,7 +2,7 @@ import { cacheTags } from "@/lib/cache/tags";
 import { prisma } from "@/lib/prisma";
 import { type CreateSessionInput } from "@/lib/validations/session";
 import { TreatmentSessionStatus } from "@prisma/client";
-import { revalidateTag } from "next/cache";
+import { revalidateTag, updateTag } from "next/cache";
 
 interface CreateTreatmentSessionParams {
     clinicId: string;
@@ -88,7 +88,13 @@ export async function createTreatmentSession({
         return created;
     });
 
-    revalidateTag(cacheTags.treatmentSessions(clinicId), "max");
+    // Update for immediate consistency after a mutation.
+    // -> The next read using this tag will use fresh data.
+    updateTag(cacheTags.treatmentSessions(clinicId));
+
+    // Revalidate for eventual consistency.
+    // -> Mark the cached data as stale and allow it to be
+    //    refreshed in the background.
     revalidateTag(cacheTags.dashboard(clinicId), "max");
     revalidateTag(cacheTags.payments(clinicId), "max");
 
