@@ -63,7 +63,7 @@ export function NewSessionForm({ doctors, services }: NewSessionFormProps) {
 
     const mode = form.watch("mode");
 
-    const onSubmit = (values: CreateSessionInput) => {
+    const onSubmit = async (values: CreateSessionInput) => {
         startTransition(async () => {
             const result = await createTreatmentSessionAction(values);
 
@@ -79,7 +79,6 @@ export function NewSessionForm({ doctors, services }: NewSessionFormProps) {
                     : "تم إنشاء الجلسة بنجاح",
             );
             router.push("/sessions");
-            router.refresh();
         });
     };
 
