@@ -17,10 +17,13 @@ const pool = new Pool({
     user: decodeURIComponent(dbUrl.username),
     password: decodeURIComponent(dbUrl.password),
     database: dbUrl.pathname.slice(1),
-    ssl: {
-        rejectUnauthorized: true,
-        ca,
-    },
+    ssl:
+        process.env.NODE_ENV === "production"
+            ? {
+                  rejectUnauthorized: true,
+                  ca,
+              }
+            : { rejectUnauthorized: false },
 
     max: 3,
     idleTimeoutMillis: 10_000,
