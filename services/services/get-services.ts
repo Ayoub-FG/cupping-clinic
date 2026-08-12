@@ -21,13 +21,16 @@ export async function getServices({
     search,
     orderBy = "createdAt",
     order = "desc",
-    page = 1,
-    limit = 10,
+    // page = 1,
+    // limit = 10,
 
     includeArchived = false,
 }: GetServicesParams) {
     "use cache";
     cacheTag(cacheTags.services(userClinicId));
+
+    // const pageSize = Math.min(Math.max(1, limit), 100);
+    // const currentPage = Math.max(1, page);
 
     const where: Prisma.ServiceWhereInput = {
         clinicId: userClinicId,
@@ -42,11 +45,14 @@ export async function getServices({
 
     const services = await prisma.service.findMany({
         where,
-        orderBy: {
-            [orderBy]: order,
-        },
-        skip: Math.max(0, (page - 1) * limit),
-        take: Math.min(Math.max(limit, 1), 100),
+        orderBy: [
+            {
+                [orderBy]: order,
+            },
+            { id: "asc" },
+        ],
+        // skip: Math.max(0, (page - 1) * limit),
+        // take: Math.min(Math.max(limit, 1), 100),
     });
 
     return services.map((s) => toServiceDto(s));

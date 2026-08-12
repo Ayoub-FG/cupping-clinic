@@ -1,9 +1,7 @@
 import { PaginatedResult } from "@/lib/types/pagination";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
-import {
-    TreatmentSessionDto,
-} from "@/lib/dtos/treatment-session";
+import { TreatmentSessionDto } from "@/lib/dtos/treatment-session";
 import { cacheTag } from "next/cache";
 import { cacheTags } from "@/lib/cache/tags";
 import { toTreatmentSessionDto } from "@/lib/dtos/mappers/treatment-session";
@@ -29,6 +27,9 @@ export async function getTreatmentSessions({
 }: GetTreatmentSessionsParams): Promise<PaginatedResult<TreatmentSessionDto>> {
     "use cache";
     cacheTag(cacheTags.treatmentSessions(userClinicId));
+
+    const pageSize = Math.min(Math.max(1, limit), 100);
+    const currentPage = Math.max(1, page);
 
     const where: Prisma.TreatmentSessionWhereInput = {
         clinicId: userClinicId,
@@ -78,18 +79,19 @@ export async function getTreatmentSessions({
                     },
                 },
             },
-            orderBy: {
-                [orderBy]: order,
-            },
+            orderBy: [
+                {
+                    [orderBy]: order,
+                },
+                { id: "asc" },
+            ],
             skip: Math.max(0, (page - 1) * limit),
             take: Math.min(Math.max(limit, 1), 100),
         }),
         prisma.treatmentSession.count({ where }),
     ]);
 
-    const pageSize = limit;
-    const currentPage = page;
-    const totalPages = pageSize === 0 ? 1 : Math.ceil(totalItems / pageSize);
+    const totalPages = Math.ceil(totalItems / pageSize);
 
     return {
         data: data.map((ts) => toTreatmentSessionDto(ts)),

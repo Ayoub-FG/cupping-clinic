@@ -31,6 +31,9 @@ export async function getPatients({
     "use cache";
     cacheTag(cacheTags.patients(userClinicId));
 
+    const pageSize = Math.min(Math.max(1, limit), 100);
+    const currentPage = Math.max(1, page);
+
     const where: Prisma.PatientWhereInput = { clinicId: userClinicId };
 
     const q = search?.trim();
@@ -55,21 +58,21 @@ export async function getPatients({
         // Find Patients
         prisma.patient.findMany({
             where,
-            orderBy: {
-                [orderBy]: order,
-            },
-            skip: Math.max(0, (page - 1) * limit),
-            // skip: (page - 1) * limit,
-            take: Math.min(Math.max(limit, 1), 100),
+            orderBy: [
+                {
+                    [orderBy]: order,
+                },
+                { id: "asc" },
+            ],
+            skip: (currentPage - 1) * pageSize,
+            take: pageSize,
         }),
 
         // Total Patients
         prisma.patient.count({ where }),
     ]);
 
-    const pageSize = limit;
-    const currentPage = page;
-    const totalPages = pageSize === 0 ? 1 : Math.ceil(totalItems / pageSize);
+    const totalPages = Math.ceil(totalItems / pageSize);
 
     return {
         data,

@@ -25,6 +25,9 @@ export async function getPayments({
     "use cache";
     cacheTag(cacheTags.payments(userClinicId));
 
+    const pageSize = Math.min(Math.max(1, limit), 100);
+    const currentPage = Math.max(1, page);
+
     const where: Prisma.PaymentWhereInput = {
         treatmentSession: {
             clinicId: userClinicId,
@@ -36,26 +39,28 @@ export async function getPayments({
         // Get Payments
         prisma.payment.findMany({
             where,
-            orderBy: {
-                [orderBy]: order,
-            },
-            skip: Math.max(0, (page - 1) * limit),
-            take: Math.min(Math.max(limit, 1), 100),
+            orderBy: [
+                {
+                    [orderBy]: order,
+                },
+                { id: "asc" },
+            ],
+            skip: (currentPage - 1) * pageSize,
+            take: pageSize,
         }),
 
         // Total Payments
         prisma.payment.count({ where }),
     ]);
 
-    const pageSize = limit;
-    const currentPage = page;
-    const totalPages = pageSize === 0 ? 1 : Math.ceil(totalItems / pageSize);
+    const totalPages = Math.ceil(totalItems / pageSize);
+    
     return {
         data: data.map((payment) => toPaymentDto(payment)),
         pagination: {
             hasNextPage: currentPage < totalPages,
             hasPreviousPage: currentPage > 1,
-            page,
+            page: currentPage,
             pageSize,
             totalItems,
             totalPages,
