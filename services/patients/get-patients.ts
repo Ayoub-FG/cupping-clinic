@@ -54,7 +54,7 @@ export async function getPatients({
         where.isArchived = false;
     }
 
-    const [data, totalItems] = await prisma.$transaction([
+    const [data, totalItems] = await Promise.all([
         // Find Patients
         prisma.patient.findMany({
             where,

@@ -35,7 +35,7 @@ export async function getPayments({
     };
     // TODO:
 
-    const [data, totalItems] = await prisma.$transaction([
+    const [data, totalItems] = await Promise.all([
         // Get Payments
         prisma.payment.findMany({
             where,
@@ -54,7 +54,7 @@ export async function getPayments({
     ]);
 
     const totalPages = Math.ceil(totalItems / pageSize);
-    
+
     return {
         data: data.map((payment) => toPaymentDto(payment)),
         pagination: {

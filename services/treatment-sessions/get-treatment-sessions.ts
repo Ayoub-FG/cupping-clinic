@@ -68,7 +68,7 @@ export async function getTreatmentSessions({
         };
     }
 
-    const [data, totalItems] = await prisma.$transaction([
+    const [data, totalItems] = await Promise.all([
         prisma.treatmentSession.findMany({
             where,
             include: {
