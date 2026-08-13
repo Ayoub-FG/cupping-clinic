@@ -17,6 +17,8 @@ model Clinic {
   treatmentSessions TreatmentSession[]
   users             User[]
   subscription      Subscription?
+
+  documents Document[]
 }
 
 model Doctor {
@@ -31,6 +33,8 @@ model Doctor {
   clinic            Clinic             @relation(fields: [clinicId], references: [id])
   treatmentSessions TreatmentSession[]
   user              User?
+
+  documents Document[]
 }
 
 model Patient {
@@ -54,6 +58,7 @@ model Patient {
   updatedAt         DateTime           @updatedAt
   clinic            Clinic             @relation(fields: [clinicId], references: [id])
   treatmentSessions TreatmentSession[]
+  documents         Document[]
 
   @@index([clinicId])
   @@index([lastName])
@@ -89,6 +94,8 @@ model TreatmentSession {
   doctor      Doctor?                   @relation(fields: [doctorId], references: [id])
   patient     Patient                   @relation(fields: [patientId], references: [id])
   services    TreatmentSessionService[]
+
+  documents Document[]
 }
 
 model TreatmentSessionService {
@@ -113,6 +120,8 @@ model Payment {
   sessionId        String           @unique @db.Uuid
   createdAt        DateTime         @default(now())
   treatmentSession TreatmentSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  documents Document[]
 }
 
 enum PaymentStatus {
@@ -236,4 +245,58 @@ enum Gender {
   MALE
   FEMALE
   UNSET
+}
+
+enum DocumentType {
+  TREATMENT_REPORT
+  RECEIPT
+  INVOICE
+  PRESCRIPTION
+  MEDICAL_CERTIFICATE
+  REFERRAL
+  TREATMENT_PLAN
+  OTHER
+}
+
+enum DocumentStatus {
+  DRAFT
+  FINAL
+  VOID
+}
+
+model Document {
+  id String @id @default(uuid()) @db.Uuid
+
+  clinicId       String  @db.Uuid
+  patientId      String? @db.Uuid
+  practitionerId String? @db.Uuid
+  encounterId    String? @db.Uuid
+  paymentId      String? @db.Uuid
+
+  type   DocumentType
+  status DocumentStatus @default(FINAL)
+
+  templateVersion Int @default(1)
+
+  documentNumber String
+
+  snapshot Json
+
+  issuedAt   DateTime  @default(now())
+  voidedAt   DateTime?
+  voidReason String?
+
+  clinic       Clinic            @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  patient      Patient?          @relation(fields: [patientId], references: [id], onDelete: SetNull)
+  practitioner Doctor?           @relation(fields: [practitionerId], references: [id], onDelete: SetNull)
+  encounter    TreatmentSession? @relation(fields: [encounterId], references: [id], onDelete: SetNull)
+  payment      Payment?          @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@unique([clinicId, documentNumber])
+  @@index([clinicId, type])
+  @@index([clinicId, patientId])
+  @@index([clinicId, practitionerId])
+  @@index([clinicId, encounterId])
+  @@index([clinicId, paymentId])
+  @@index([clinicId, issuedAt])
 }
