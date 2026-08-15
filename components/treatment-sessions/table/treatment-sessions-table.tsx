@@ -12,13 +12,20 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { DataTable, DataTableSkeleton } from "@/components/ui/data-table/data-table";
+import {
+    DataTable,
+    DataTableSkeleton,
+} from "@/components/ui/data-table/data-table";
 // import { deleteTreatmentSession } from "@/actions/treatment-sessions/";
 import { getColumns, TreatmentSessionRow } from "./columns"; // adjust path to where getColumns lives
-import { DataTablePagination, DataTablePaginationSkeleton } from "@/components/ui/data-table/data-table-pagination";
+import {
+    DataTablePagination,
+    DataTablePaginationSkeleton,
+} from "@/components/ui/data-table/data-table-pagination";
 import { PaginatedResult } from "@/lib/types/pagination";
 import { TreatmentSessionDto } from "@/lib/dtos/treatment-session";
 import { TreatmentSessionsTableToolbar } from "./treatment-sessions-table-toolbar";
+import { useRouter } from "next/navigation";
 
 interface TreatmentSessionsTableProps {
     // data: TreatmentSessionRow[];
@@ -35,6 +42,7 @@ export function TreatmentSessionsTable({
     const [sessionToDelete, setSessionToDelete] =
         useState<TreatmentSessionRow | null>(null);
     const [isPending, startTransition] = useTransition();
+    const router = useRouter();
 
     const handleDeleteRequest = (session: TreatmentSessionRow) => {
         setSessionToDelete(session);
@@ -59,6 +67,7 @@ export function TreatmentSessionsTable({
     const columns = getColumns({
         onEdit,
         onDelete: handleDeleteRequest,
+        onView: (sessionId) => router.push(`/sessions/${sessionId}`),
     });
 
     return (

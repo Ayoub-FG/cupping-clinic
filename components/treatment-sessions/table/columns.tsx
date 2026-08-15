@@ -4,13 +4,14 @@ import { priceFormatter } from "@/lib/currency";
 import { getArabicDates } from "@/lib/date";
 import { TreatmentSessionDto } from "@/lib/dtos/treatment-session";
 import { ColumnDef } from "@tanstack/react-table";
-import { Pencil, Trash2 } from "lucide-react";
+import { Eye, Pencil, Trash2 } from "lucide-react";
 
 export type TreatmentSessionRow = TreatmentSessionDto;
 
 interface GetColumnsProps {
     onEdit?: (session: TreatmentSessionRow) => void;
     onDelete?: (session: TreatmentSessionRow) => void;
+    onView?: (sessionId: string) => void
 }
 
 const centered = (content: React.ReactNode) => (
@@ -37,6 +38,7 @@ const statusConfig: Record<
 export function getColumns({
     onEdit,
     onDelete,
+    onView
 }: GetColumnsProps = {}): ColumnDef<TreatmentSessionRow>[] {
     return [
         {
@@ -151,6 +153,16 @@ export function getColumns({
 
                 return centered(
                     <div className="flex items-center justify-center gap-1">
+                        <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+                            onClick={() => onView?.(session.id )}
+                            aria-label="عرض الملف"
+                        >
+                            <Eye className="h-4 w-4" />
+                        </Button>
+
                         <Button
                             variant="ghost"
                             size="icon"

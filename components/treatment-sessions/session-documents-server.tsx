@@ -11,9 +11,6 @@ export async function SessionDocumentsServer({
     sessionId: string;
     clinicId: string;
 }) {
-    // Fetched separately from SessionOverviewServer (Suspense boundaries run in
-    // parallel) — kept intentionally minimal since only status/payment are
-    // needed to decide which document buttons are available.
     const session = await prisma.treatmentSession.findFirst({
         where: { id: sessionId, clinicId },
         select: {

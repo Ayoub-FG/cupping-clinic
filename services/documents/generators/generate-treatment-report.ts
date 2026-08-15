@@ -32,7 +32,7 @@ export async function generateTreatmentReport(
 
         return {
             documentId: document.id,
-            fileName: `treatment-report-${encounterId}.pdf`,
+            fileName: `${documentNumber}.pdf`,
             base64: pdfBuffer.toString("base64"),
         };
     } catch (error) {

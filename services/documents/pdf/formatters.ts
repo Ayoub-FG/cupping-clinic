@@ -19,13 +19,11 @@ export function formatCurrency(value: string): string {
  * (e.g. "13 أغسطس 2026"). Falls back to the raw input if it can't be
  * parsed, rather than throwing or showing "Invalid Date".
  */
-export function formatArabicDate(
-    isoDate: string | null | undefined,
-): string | null {
+export function formatArabicDate(isoDate: string | null | undefined) {
     if (!isoDate) return null;
 
     const date = new Date(isoDate);
-    if (Number.isNaN(date.getTime())) return isoDate;
+    if (Number.isNaN(date.getTime())) return null;
 
     const months = [
         "جانفي",
@@ -42,11 +40,11 @@ export function formatArabicDate(
         "ديسمبر",
     ];
 
-    const day = date.getDate();
-    const month = months[date.getMonth()];
-    const year = date.getFullYear();
-
-    return `${year} ${month} ${day}`;
+    return {
+        day: String(date.getDate()),
+        month: months[date.getMonth()],
+        year: String(date.getFullYear()),
+    };
 }
 
 /** Keeps a phone number visually LTR inside RTL paragraphs. */

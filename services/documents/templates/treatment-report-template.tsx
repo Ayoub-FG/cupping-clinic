@@ -6,7 +6,6 @@ import {
     Image,
     StyleSheet,
 } from "@react-pdf/renderer";
-import { reportFontFamily } from "../pdf/fonts";
 import {
     formatArabicDate,
     formatCurrency,
@@ -16,6 +15,13 @@ import {
     fullPatientName,
 } from "../pdf/formatters";
 import { TreatmentReportSnapshot } from "@/lib/types/documents/snapshots/treatment-report-snapshot";
+import {
+    DocumentFooter,
+    genderLabel,
+    InfoRow,
+    pdfColor,
+    sharedStyles,
+} from "../pdf/shared";
 
 export type TreatmentReportTemplateProps = {
     snapshot: TreatmentReportSnapshot;
@@ -41,13 +47,10 @@ const color = {
 
 const styles = StyleSheet.create({
     page: {
-        fontFamily: reportFontFamily,
-        fontSize: 9.5,
-        color: color.ink,
+        ...sharedStyles.page,
         paddingTop: 34,
         paddingBottom: 46,
         paddingHorizontal: 40,
-        direction: "rtl",
     },
 
     // ---- Clinic header --------------------------------------------------
@@ -350,21 +353,23 @@ const styles = StyleSheet.create({
         fontSize: 7.5,
         color: color.muted,
     },
+
+    dateValue: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 3,
+    },
+
+    datePart: {
+        fontSize: 8.5,
+        fontWeight: 500,
+        color: pdfColor.subink,
+    },
 });
 
 // ---------------------------------------------------------------------------
 // Small presentational helpers
 // ---------------------------------------------------------------------------
-
-function InfoRow({ label, value }: { label: string; value: string | null }) {
-    if (!value) return null;
-    return (
-        <View style={styles.infoRow}>
-            <Text style={styles.infoLabel}>{label}</Text>
-            <Text style={styles.infoValue}>{value}</Text>
-        </View>
-    );
-}
 
 function BillingRow({
     label,
@@ -391,16 +396,6 @@ function BillingRow({
     );
 }
 
-function genderLabel(gender: string | null): string | null {
-    if (!gender) return null;
-    const normalized = gender.trim().toLowerCase();
-    if (normalized === "male" || normalized === "m" || normalized === "ذكر")
-        return "ذكر";
-    if (normalized === "female" || normalized === "f" || normalized === "أنثى")
-        return "أنثى";
-    return gender;
-}
-
 // ---------------------------------------------------------------------------
 // Main template
 // ---------------------------------------------------------------------------
@@ -414,7 +409,8 @@ export function TreatmentReportTemplate({
 
     const patientName = fullPatientName(patient.firstName, patient.lastName);
     const patientPhone = formatPhone(patient.phone);
-    const patientDob = formatArabicDate(patient.dateOfBirth);
+    const patientDobParts = formatArabicDate(patient.dateOfBirth);
+    const patientDob = patientDobParts && `${patientDobParts?.day} ${patientDobParts?.month} ${patientDobParts?.year}`;
     const patientGender = genderLabel(patient.gender);
 
     const clinicPhone = formatPhone(clinic.phone);
@@ -478,11 +474,22 @@ export function TreatmentReportTemplate({
                         {encounterDate ? (
                             <View style={styles.metaRow}>
                                 <Text style={styles.metaLabel}>
-                                    تاريخ الزيارة
+                                    تاريخ الجلسة
                                 </Text>
-                                <Text style={styles.metaValue}>
-                                    {encounterDate}
-                                </Text>
+
+                                <View style={styles.dateValue}>
+                                    <Text style={styles.datePart}>
+                                        {encounterDate.year}
+                                    </Text>
+
+                                    <Text style={styles.datePart}>
+                                        {encounterDate.month}
+                                    </Text>
+
+                                    <Text style={styles.datePart}>
+                                        {encounterDate.day}
+                                    </Text>
+                                </View>
                             </View>
                         ) : null}
                     </View>
@@ -697,15 +704,7 @@ export function TreatmentReportTemplate({
                 </View>
 
                 {/* Footer, repeated on every page */}
-                <View style={styles.footer} fixed>
-                    <Text style={styles.footerText}>{clinic.name}</Text>
-                    <Text
-                        style={styles.footerText}
-                        render={({ pageNumber, totalPages }) =>
-                            `${pageNumber} / ${totalPages}`
-                        }
-                    />
-                </View>
+                <DocumentFooter clinicName={clinic.name} />
             </Page>
         </Document>
     );

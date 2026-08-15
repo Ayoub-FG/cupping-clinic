@@ -81,13 +81,6 @@ export function NewSessionForm({ doctors, services }: NewSessionFormProps) {
 
             // Download Report
             const encounterId = result.data.id;
-            // const { base64, fileName } =
-            //     await generateTreatmentReportPdf(encounterId);
-            // const link = document.createElement("a");
-            // link.href = `data:application/pdf;base64,${base64}`;
-            // link.download = fileName;
-            // link.click();
-
             router.push(`/sessions/${encounterId}`);
         });
     };

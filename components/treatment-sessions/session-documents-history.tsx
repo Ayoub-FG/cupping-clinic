@@ -37,8 +37,17 @@ export function SessionDocumentsHistory({
                 toast.error(result.error);
                 return;
             }
-            if (result.type === "url")
-                window.open(result.url, "_blank", "noopener,noreferrer");
+            // if (result.type === "url")
+            //     window.open(result.url, "_blank", "noopener,noreferrer");
+
+            if (result.type === "file") {
+                const link = document.createElement("a");
+                link.href = `data:application/pdf;base64,${result.base64}`;
+                link.download = result.fileName;
+                link.click();
+
+                link.remove();
+            }
         });
     }
 

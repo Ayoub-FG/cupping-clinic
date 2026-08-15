@@ -57,9 +57,7 @@ export function SessionOverviewCard({
     const doctorName = session.doctor
         ? `${session.doctor.firstName} ${session.doctor.lastName}`
         : null;
-    console.log("--DEBUG-------------");
-    console.log(session.payment[0].status);
-    console.log("--DEBUG-------------");
+
     return (
         <Card className="overflow-hidden">
             <CardContent className="p-6">

@@ -5,21 +5,8 @@ import { getCurrentUser } from "@/lib/auth/user";
 import { prisma } from "@/lib/prisma"; // TODO: confirm actual prisma client import path
 import { generateTreatmentReport } from "@/services/documents/generators/generate-treatment-report";
 import { GeneratedDocumentFile } from "@/lib/documents/config";
-
-// TODO: import your renderer functions — one per DocumentType, implemented in
-// services/documents/*, e.g.:
-// import { renderTreatmentReport } from "@/services/documents/render-treatment-report";
-// import { renderReceipt } from "@/services/documents/render-receipt";
-//
-// Each "generate" renderer is expected to, for a given sessionId + clinicId:
-//   1. load whatever live data it needs (patient, doctor, services, payment...)
-//   2. build an immutable `snapshot` (the exact Json saved on `Document.snapshot`)
-//   3. create the `Document` row (documentNumber, type, snapshot, ...)
-//   4. render + persist the PDF, returning a URL to it
-//
-// Each "reprint" renderer instead takes an existing `Document.snapshot` and
-// re-renders the PDF bytes from it — no new Document row, no live data reads,
-// so a reprint always matches exactly what was issued at the time.
+import { reprintTreatmentReport } from "@/services/documents/reprinters/reprint-treatment-report";
+import { generateBillingDocument } from "@/services/documents/generators/generate-billing-document";
 
 type GenerateResult =
     | {
@@ -36,15 +23,19 @@ type DocumentGenerator = (
     sessionId: string,
     clinicId: string,
 ) => Promise<GeneratedDocumentFile>;
-type DocumentReprinter = (documentId: string) => Promise<{ url: string }>;
+type DocumentReprinter = (
+    documentId: string,
+    clinicId: string,
+) => Promise<GeneratedDocumentFile>;
 
 const GENERATORS: Partial<Record<DocumentType, DocumentGenerator>> = {
     TREATMENT_REPORT: generateTreatmentReport,
+    INVOICE: generateBillingDocument,
     // RECEIPT: renderReceipt,
 };
 
 const REPRINTERS: Partial<Record<DocumentType, DocumentReprinter>> = {
-    // TREATMENT_REPORT: reprintTreatmentReport,
+    TREATMENT_REPORT: reprintTreatmentReport,
     // RECEIPT: reprintReceipt,
 };
 
@@ -117,8 +108,8 @@ export async function reprintDocumentAction(
     // TODO: verify `documentId` belongs to `clinicId` before reprinting.
 
     try {
-        const { url } = await reprint(documentId);
-        return { success: true, type: "url", documentId, url };
+        const { base64, fileName } = await reprint(documentId, clinicId);
+        return { success: true, type: "file", documentId, base64, fileName };
     } catch (error) {
         console.error("[reprintDocumentAction]", error);
         return { success: false, error: "حدث خطأ أثناء تجهيز المستند" };

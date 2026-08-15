@@ -15,7 +15,6 @@ import {
     type DocumentAvailabilityContext,
 } from "@/lib/documents/config";
 import type { DocumentType } from "@prisma/client";
-import { router } from "better-auth/api";
 import { useRouter } from "next/navigation";
 
 type Props = {
