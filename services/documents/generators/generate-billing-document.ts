@@ -24,7 +24,7 @@ export async function generateBillingDocument(
                 documentNumber,
                 snapshot,
                 encounterId,
-                type: "TREATMENT_REPORT",
+                type: "INVOICE",
             },
             select: { id: true },
         });
@@ -43,6 +43,6 @@ export async function generateBillingDocument(
         };
     } catch (error) {
         console.error(error);
-        throw new Error(error as string);
+        throw error;
     }
 }

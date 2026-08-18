@@ -37,6 +37,6 @@ export async function generateTreatmentReport(
         };
     } catch (error) {
         console.error(error);
-        throw new Error(error as string);
+        throw error;
     }
 }

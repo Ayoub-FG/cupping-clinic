@@ -1,5 +1,4 @@
 import { GeneratedDocumentFile } from "@/lib/documents/config";
-import { buildTreatmentReportSnapshot } from "../builders/build-treatment-report-snapshot";
 import { renderTreatmentReportPdf } from "../render-treatment-report";
 import { prisma } from "@/lib/prisma";
 import { TreatmentReportSnapshot } from "@/lib/types/documents/snapshots/treatment-report-snapshot";
@@ -35,6 +34,6 @@ export async function reprintTreatmentReport(
         };
     } catch (error) {
         console.error(error);
-        throw new Error(error as string);
+        throw error;
     }
 }

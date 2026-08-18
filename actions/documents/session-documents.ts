@@ -7,6 +7,7 @@ import { generateTreatmentReport } from "@/services/documents/generators/generat
 import { GeneratedDocumentFile } from "@/lib/documents/config";
 import { reprintTreatmentReport } from "@/services/documents/reprinters/reprint-treatment-report";
 import { generateBillingDocument } from "@/services/documents/generators/generate-billing-document";
+import { reprintBillingDocument } from "@/services/documents/reprinters/reprint-billing-document";
 
 type GenerateResult =
     | {
@@ -36,6 +37,7 @@ const GENERATORS: Partial<Record<DocumentType, DocumentGenerator>> = {
 
 const REPRINTERS: Partial<Record<DocumentType, DocumentReprinter>> = {
     TREATMENT_REPORT: reprintTreatmentReport,
+    INVOICE: reprintBillingDocument,
     // RECEIPT: reprintReceipt,
 };
 
