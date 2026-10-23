@@ -1,6 +1,7 @@
 import { Building2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { SignOutButton } from "../sign-out-button";
 
 export default function OnboardingPage() {
     return (
@@ -17,6 +18,7 @@ export default function OnboardingPage() {
                     </p>
 
                     <Button className="w-full">إنشاء عيادة جديدة</Button>
+                    <SignOutButton />
                 </CardContent>
             </Card>
         </main>

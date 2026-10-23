@@ -1,6 +1,7 @@
 import { CreditCard } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { SignOutButton } from "../sign-out-button";
 
 export default function BillingPage() {
     return (
@@ -18,6 +19,7 @@ export default function BillingPage() {
                     </p>
 
                     <Button className="w-full">إدارة الاشتراك</Button>
+                    <SignOutButton />
                 </CardContent>
             </Card>
         </main>

@@ -1,6 +1,6 @@
 import { ShieldX } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SignOutButton } from "./sign-out-button";
+import { SignOutButton } from "../sign-out-button";
 
 export default function DisabledAccountPage() {
     return (
