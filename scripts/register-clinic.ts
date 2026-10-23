@@ -1,3 +1,16 @@
+/**
+ * Script to create a new clinic and register its owner.
+ *
+ * Usage:
+ * 1. Ensure the required environment variables are configured in `.env`.
+ * 2. Run the script using your project's TypeScript runner.
+ *    tsx ./scripts/register-clinic
+ * 3. Enter the clinic and owner details when prompted.
+ * 4. The script creates the clinic and prints the result.
+ *
+ * All fields are required. The script exits with an error if creation fails.
+ */
+
 import "dotenv/config";
 
 import { createInterface } from "node:readline/promises";
