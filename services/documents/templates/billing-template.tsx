@@ -114,7 +114,7 @@ export function BillingTemplate({
 
     return (
         <Document title={`فاتورة - ${patientName}`}>
-            <Page size="A4" style={styles.page} wrap>
+            <Page size="A5" style={styles.page} wrap>
                 <ClinicHeader clinic={clinic} />
 
                 <View style={styles.titleBlock}>
