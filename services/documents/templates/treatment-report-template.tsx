@@ -424,7 +424,7 @@ export function TreatmentReportTemplate({
 
     return (
         <Document title={`تقرير علاج - ${patientName}`}>
-            <Page size="A5" style={styles.page} wrap>
+            <Page size="A4" style={styles.page} wrap>
                 {/* Clinic header — page 1 only; intentionally not `fixed` so it
             doesn't repeat on every page of a long report. */}
                 <View style={styles.clinicHeader}>
